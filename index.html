@@ -1,0 +1,2397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unidad 2 · Chat fundamentado, modo agente y voz | Asistente de documentos con IA</title>
+<meta name="description" content="Blog interactivo de la Unidad 2 del curso Asistente de documentos con IA: consultas y selección de fuentes, configuración del chat y aprendizaje, chat agéntico e investigación dinámica, e interacción por voz desde el dispositivo móvil.">
+<meta name="author" content="ICATHI · Campus Virtual">
+<script>document.documentElement.className += ' js';</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+  --azul:#3d5a96;
+  --coral:#e8755c;
+  --rosa:#d05a7e;
+  --vino:#691b31;
+  --azul-d:#2c4474;
+  --ink:#1e2a3d;
+  --muted:#5d6880;
+  --bg:#f4f6fb;
+  --card:#ffffff;
+  --line:#e3e8f2;
+  --grad:linear-gradient(120deg,#3d5a96 0%,#d05a7e 55%,#e8755c 100%);
+  --grad-2:linear-gradient(120deg,#691b31 0%,#d05a7e 55%,#e8755c 100%);
+  --grad-soft:linear-gradient(120deg,rgba(61,90,150,.10),rgba(208,90,126,.10),rgba(232,117,92,.12));
+  --shadow:0 14px 38px rgba(30,42,61,.10);
+  --shadow-sm:0 6px 18px rgba(30,42,61,.08);
+  --radius:22px;
+  --radius-sm:14px;
+  --ff:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{font-family:var(--ff);background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:var(--azul);text-decoration:none}
+button{font-family:inherit}
+ul,ol{padding-left:20px}
+
+.wrap{width:min(1140px,92vw);margin:0 auto}
+section{padding:84px 0;position:relative}
+.section-alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* ---------- Barra de progreso y navegación ---------- */
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--grad);z-index:120;border-radius:0 4px 4px 0;box-shadow:0 0 12px rgba(208,90,126,.55)}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(227,232,242,.9);transition:box-shadow .25s}
+.topbar.scrolled{box-shadow:0 8px 26px rgba(30,42,61,.09)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 0}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:800}
+.logo-mark{width:40px;height:40px;border-radius:13px;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:900;font-size:15px;box-shadow:0 7px 18px rgba(208,90,126,.35);flex:0 0 auto}
+.brand-text{font-size:14px;line-height:1.15}
+.brand-text small{display:block;font-weight:700;font-size:10px;color:var(--rosa);letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+.menu{display:flex;align-items:center;gap:2px;flex-wrap:nowrap;justify-content:flex-end}
+.menu a{padding:8px 10px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--muted);transition:.2s;white-space:nowrap}
+.menu a:hover{background:#eef2f9;color:var(--azul)}
+.menu a.active{background:var(--grad);color:#fff;box-shadow:0 6px 14px rgba(208,90,126,.3)}
+.menu-btn{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;width:42px;height:42px;font-size:19px;color:var(--azul);cursor:pointer}
+
+/* ---------- Hero ---------- */
+.hero{padding:148px 0 74px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(650px 400px at 6% 8%,rgba(61,90,150,.16),transparent 62%),
+  radial-gradient(560px 380px at 94% 18%,rgba(232,117,92,.20),transparent 62%),
+  radial-gradient(640px 420px at 72% 100%,rgba(208,90,126,.15),transparent 62%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(61,90,150,.18) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(180deg,rgba(0,0,0,.55),transparent 70%);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55),transparent 70%)}
+.hero .wrap{position:relative;z-index:2}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:46px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);padding:8px 15px;border-radius:999px;font-size:12px;font-weight:700;color:var(--azul);box-shadow:var(--shadow-sm)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(232,117,92,.18);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(232,117,92,0)}}
+.hero h1{font-size:clamp(2.15rem,4.8vw,3.5rem);line-height:1.07;letter-spacing:-1.6px;font-weight:800;margin:18px 0 16px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:1.06rem;color:var(--muted);max-width:570px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:12px;font-weight:700;color:var(--muted)}
+.hero .meta span{display:inline-flex;align-items:center;gap:6px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 30px}
+.stats{display:grid;grid-template-columns:repeat(4,auto);gap:14px 28px;align-items:end;justify-content:start}
+.stat b{display:block;font-size:1.65rem;font-weight:800;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-top:4px;max-width:120px;line-height:1.3}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;font-family:var(--ff);font-weight:800;font-size:14px;padding:14px 24px;border-radius:999px;transition:transform .2s,box-shadow .2s,background .2s;text-align:center;line-height:1.25}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 24px rgba(208,90,126,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 15px 32px rgba(208,90,126,.42)}
+.btn-ghost{background:#fff;color:var(--azul);border:1.5px solid rgba(61,90,150,.26)}
+.btn-ghost:hover{background:#eef3fb;transform:translateY(-2px)}
+.btn-vino{background:var(--grad-2);color:#fff;box-shadow:0 10px 24px rgba(105,27,49,.28)}
+.btn-vino:hover{transform:translateY(-2px)}
+.btn-light{background:#fff;color:var(--vino)}
+.btn-light:hover{transform:translateY(-2px);background:#fff7f2}
+.btn-outline-light{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.btn-outline-light:hover{background:rgba(255,255,255,.14)}
+.btn-sm{padding:9px 16px;font-size:12px}
+
+/* ---------- Imagen con respaldo ---------- */
+.img-slot{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#3d5a96 0%,#d05a7e 56%,#e8755c 100%);box-shadow:var(--shadow);aspect-ratio:16/9;isolation:isolate}
+.img-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.img-slot .fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:6%}
+.img-slot .fallback svg{width:100%;height:100%}
+.img-slot .cap{position:absolute;left:14px;bottom:14px;z-index:3;background:rgba(255,255,255,.92);color:var(--vino);font-size:10.5px;font-weight:800;padding:6px 12px;border-radius:999px;box-shadow:var(--shadow-sm);max-width:82%}
+.img-slot .cap.con-img{display:none}
+.img-slot.has-img .cap.con-img{display:inline-flex}
+.img-slot.has-img .cap.sin-img{display:none}
+.hero-visual{position:relative}
+.hero-img{aspect-ratio:16/11}
+.float-chip{position:absolute;z-index:4;background:#fff;border-radius:14px;padding:9px 13px;font-size:11.5px;font-weight:800;color:var(--ink);box-shadow:0 12px 26px rgba(30,42,61,.18);display:flex;gap:7px;align-items:center;animation:floaty 5s ease-in-out infinite;white-space:nowrap}
+.float-chip small{font-weight:700;color:var(--muted);font-size:9px;display:block;letter-spacing:.06em;text-transform:uppercase}
+.chip1{top:7%;left:-3%}
+.chip2{bottom:23%;left:-2%;animation-delay:1.1s}
+.chip3{top:15%;right:-2%;animation-delay:.6s}
+@keyframes floaty{50%{transform:translateY(-9px)}}
+
+/* ---------- Encabezados de sección ---------- */
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--rosa);background:#fdf0f4;border:1px solid rgba(208,90,126,.2);padding:6px 13px;border-radius:999px}
+.sec-head{max-width:790px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(1.65rem,3.3vw,2.35rem);line-height:1.16;letter-spacing:-.7px;margin:14px 0 10px;font-weight:800}
+.sec-head p{color:var(--muted);font-size:1rem}
+
+/* ---------- Tarjetas generales ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.split.wide-left{grid-template-columns:1.08fr .92fr}
+.icon-badge{width:46px;height:46px;border-radius:14px;background:var(--grad-soft);display:grid;place-items:center;font-size:21px;flex:0 0 auto}
+h3.h{font-size:1.2rem;font-weight:800;letter-spacing:-.3px}
+.muted{color:var(--muted)}
+
+/* ---------- Tema 1.1: comparador chat / cuaderno ---------- */
+.compare-wrap{margin-top:30px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:1px solid var(--line);background:#fff;color:var(--muted);font-weight:800;font-size:12.5px;padding:10px 16px;border-radius:999px;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:7px}
+.tab:hover{border-color:rgba(61,90,150,.35);color:var(--azul)}
+.tab.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(208,90,126,.28)}
+.tab-panel{display:none;animation:fadeUp .35s ease both}
+.tab-panel.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.chat-demo{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:13px 16px;border-radius:16px;font-size:13.5px;line-height:1.55}
+.msg.user{align-self:flex-end;background:var(--azul);color:#fff;border-bottom-right-radius:5px;font-weight:600}
+.msg.bot{align-self:flex-start;background:#f3f6fb;border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.bad{border-left:4px solid var(--coral);background:#fdf4f0}
+.msg.good{border-left:4px solid var(--azul);background:#eff3fb}
+.msg .tag{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:999px;margin-top:8px;text-transform:uppercase;letter-spacing:.05em}
+.msg .tag.bad{background:#fde3d9;color:#9c3b20}
+.msg .tag.good{background:#e1e8f6;color:var(--azul)}
+.cite-btn{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;border-radius:8px;background:var(--grad);color:#fff;font-size:11px;font-weight:800;border:none;cursor:pointer;margin:0 2px;vertical-align:middle;transition:transform .15s}
+.cite-btn:hover{transform:scale(1.1)}
+.principios{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.principio{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow-sm)}
+.principio .n{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--rosa);text-transform:uppercase}
+.principio h4{font-size:14.5px;margin:6px 0;font-weight:800}
+.principio p{font-size:12.5px;color:var(--muted)}
+.alert{display:flex;gap:12px;align-items:flex-start;background:#fdf0f2;border:1px solid rgba(105,27,49,.14);border-left:5px solid var(--vino);border-radius:0 14px 14px 0;padding:16px 18px;font-size:13px;margin-top:20px}
+.alert strong{color:var(--vino)}
+.alert.blue{background:#eff3fb;border-color:rgba(61,90,150,.16);border-left-color:var(--azul)}
+.alert.blue strong{color:var(--azul)}
+
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px;position:relative}
+.tl-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px;position:relative;box-shadow:var(--shadow-sm)}
+.tl-item::before{content:"";position:absolute;top:-8px;left:18px;width:14px;height:14px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px #fff,0 0 0 6px rgba(208,90,126,.2)}
+.tl-item .yr{font-size:11px;font-weight:800;color:var(--rosa);letter-spacing:.08em}
+.tl-item h4{font-size:13.5px;font-weight:800;margin:5px 0 4px}
+.tl-item p{font-size:12px;color:var(--muted);line-height:1.5}
+
+.marquee{overflow:hidden;margin-top:26px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:10px;width:max-content;animation:scrollx 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:12px;font-weight:700;color:var(--azul);white-space:nowrap;display:inline-flex;gap:7px;align-items:center;box-shadow:var(--shadow-sm)}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+
+.areas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:15px}
+.area{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+.area b{display:block;font-size:13px}
+.area span{font-size:11.5px;color:var(--muted)}
+
+/* ---------- Tema 1.2: cuaderno demo ---------- */
+.cuaderno-demo{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.win-bar{display:flex;align-items:center;gap:10px;background:linear-gradient(120deg,#2c4474,#3d5a96);color:#fff;padding:12px 16px}
+.win-dots{display:flex;gap:5px}
+.win-dots span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35)}
+.win-dots span:first-child{background:var(--coral)}
+.win-title{font-size:11.5px;font-weight:700;opacity:.92}
+.demo-body{padding:18px}
+.demo-list{list-style:none;margin-top:10px;display:grid;gap:8px}
+.demo-list li{display:flex;align-items:center;gap:9px;background:#f6f8fc;border:1px solid var(--line);border-radius:11px;padding:9px 11px;font-size:12px;font-weight:600}
+.demo-list .fname{color:var(--ink);font-weight:700}
+.demo-list .ftag{margin-left:auto;font-size:9.5px;background:#fdf0f4;color:var(--rosa);border-radius:999px;padding:2px 8px;font-weight:800;white-space:nowrap}
+.mini-artifact{display:inline-flex;align-items:center;gap:6px;background:#eff3fb;border-radius:999px;padding:6px 11px;font-size:11px;font-weight:700;color:var(--azul);margin:4px 4px 0 0}
+.demo-text{font-size:12.5px;color:var(--muted);margin-top:12px}
+.small-list{font-size:12.5px;color:var(--muted);display:grid;gap:5px;margin-top:8px}
+.small-list li::marker{color:var(--rosa)}
+
+/* ---------- Tema 1.3: flip cards y slider ---------- */
+.flip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+button.flip{all:unset;box-sizing:border-box;perspective:1000px;height:178px;cursor:pointer;display:block;width:100%;border-radius:16px}
+.flip-inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.3,1)}
+button.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;border:1px solid var(--line);padding:15px;display:flex;flex-direction:column;justify-content:center;gap:6px;background:#fff;box-shadow:var(--shadow-sm);text-align:left}
+.flip-face .ico{font-size:21px}
+.flip-face b{font-size:13px;font-weight:800}
+.flip-face small{font-size:10px;color:var(--rosa);font-weight:700}
+.flip-face.back{transform:rotateY(180deg);background:linear-gradient(140deg,#3d5a96,#5d4f94 55%,#d05a7e);color:#fff;border:none}
+.flip-face.back b{font-size:12px}
+.flip-face.back p{font-size:11px;line-height:1.45;opacity:.95}
+.flip-face.back em{font-style:normal;font-weight:700;font-size:10px;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+.limits-box{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.limit-chip{background:#fff;border:1px dashed rgba(61,90,150,.35);border-radius:12px;padding:8px 12px;font-size:11.5px;font-weight:700;color:var(--azul)}
+.limit-chip b{display:block;font-size:15px;color:var(--vino)}
+.slider-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:14px}
+input[type=range]{accent-color:var(--rosa);width:100%;max-width:320px}
+.slider-out{font-size:12.5px;font-weight:700;color:var(--ink);background:#f6f8fc;border-radius:12px;padding:9px 13px;border:1px solid var(--line);flex:1;min-width:220px}
+.slider-out.bad{background:#fdf4f0;border-color:#f7cfc1;color:#9c3b20}
+
+/* ---------- Tema 1.4: semáforo ---------- */
+.vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.vs-card{border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff;box-shadow:var(--shadow-sm)}
+.vs-card.rapida{border-top:5px solid var(--azul)}
+.vs-card.profunda{border-top:5px solid var(--coral)}
+.vs-card h4{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+.vs-card .tagline{font-size:11px;font-weight:700;color:var(--rosa);text-transform:uppercase;letter-spacing:.08em}
+.vs-card ul{font-size:12.5px;color:var(--muted);margin-top:9px;display:grid;gap:4px}
+.vs-card ul li::marker{color:var(--rosa)}
+.semaforo-juego{margin-top:8px;display:grid;gap:12px}
+.fuente-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 16px;box-shadow:var(--shadow-sm)}
+.fuente-item p{font-size:12.5px;line-height:1.55}
+.fuente-item p b{display:block;font-size:11px;color:var(--rosa);letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.sem-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.sem-opt{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:11.5px;font-weight:800;color:var(--ink);cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px}
+.sem-opt[data-color=verde]:hover{border-color:#2e9e6b;background:#effaf4}
+.sem-opt[data-color=amarillo]:hover{border-color:#e0a800;background:#fff9e8}
+.sem-opt[data-color=rojo]:hover{border-color:#d05a7e;background:#fdf0f4}
+.sem-opt:disabled{cursor:default;opacity:.55}
+.sem-opt.elegido{border-width:2px}
+.fuente-item.ok{background:#f2fbf6;border-color:#bfe6d1}
+.fuente-item.bad{background:#fdf2f5;border-color:#f2c6d2}
+.sem-feedback{font-size:12px;font-weight:600;margin-top:9px;display:none;line-height:1.5}
+.fuente-item.ok .sem-feedback,.fuente-item.bad .sem-feedback{display:block}
+.score-line{font-size:12px;font-weight:800;color:var(--azul);margin-top:4px}
+
+/* ---------- Tema 1.5: checklist y nombres ---------- */
+.checklist{display:grid;gap:8px;margin-top:12px}
+.check-item{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;font-weight:600;background:#f6f8fc;border:1px solid var(--line);border-radius:12px;padding:10px 13px;cursor:pointer;transition:.2s}
+.check-item:hover{border-color:rgba(208,90,126,.4)}
+.check-item input{accent-color:var(--rosa);width:17px;height:17px;margin-top:2px;flex:0 0 auto}
+.check-item.done{background:#eff8f3;border-color:#bfe6d1;color:#226b49}
+.progress-mini{height:9px;background:#e9eef7;border-radius:99px;overflow:hidden;margin:12px 0 4px}
+.progress-mini i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .35s}
+.msg-mini{font-size:11.5px;font-weight:700;color:var(--muted)}
+.msg-mini.ok{color:#226b49}
+.name-builder{margin-top:12px;background:#f6f8fc;border:1px solid var(--line);border-radius:14px;padding:14px}
+.name-builder label{font-size:11px;font-weight:800;color:var(--rosa);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:6px}
+.name-builder input{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-family:inherit;font-size:13px;font-weight:600;color:var(--ink);background:#fff;outline:none}
+.name-builder input:focus{border-color:var(--rosa);box-shadow:0 0 0 3px rgba(208,90,126,.15)}
+.name-preview{font-size:12.5px;margin-top:9px;color:var(--muted)}
+.name-preview b{color:var(--vino);font-size:14px}
+.name-preview .warn{color:#9c3b20}
+.permisos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.permiso{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fff;font-size:11.5px;color:var(--muted)}
+.permiso b{display:block;font-size:12.5px;color:var(--azul);margin-bottom:2px}
+.permiso.reco{border-top:4px solid var(--coral)}
+
+/* ---------- Práctica 1 ---------- */
+.practica{border-radius:28px;background:var(--grad-2);color:#fff;padding:34px;position:relative;overflow:hidden;box-shadow:0 22px 50px rgba(105,27,49,.28);display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.practica::before{content:"";position:absolute;inset:0;opacity:.35;pointer-events:none;background:radial-gradient(380px 240px at 92% 0%,rgba(255,255,255,.35),transparent 70%),radial-gradient(300px 220px at 0% 100%,rgba(255,255,255,.18),transparent 70%)}
+.practica > *{position:relative;z-index:2}
+.practica .kicker{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3)}
+.practica h2{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.18;margin:12px 0 10px;font-weight:800;letter-spacing:-.6px}
+.practica p{font-size:13.5px;opacity:.94}
+.practica .steps{margin-top:14px;list-style:none;padding:0;display:grid;gap:7px;font-size:12.5px}
+.practica .steps li{display:flex;gap:9px;align-items:flex-start}
+.practica .steps li b{width:21px;height:21px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:10.5px;flex:0 0 auto;margin-top:1px}
+.meta-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.meta-chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:11px;font-weight:700}
+.practica .img-slot{aspect-ratio:4/3;box-shadow:0 16px 34px rgba(0,0,0,.22)}
+.practica .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.practica .nota{font-size:11px;opacity:.85;margin-top:12px}
+
+/* ---------- Quiz ---------- */
+.quiz-card{background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:28px}
+.quiz-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.quiz-count{font-size:12px;font-weight:800;color:var(--azul);background:#eff3fb;border-radius:999px;padding:7px 14px}
+.quiz-q{border-top:1px solid var(--line);padding:20px 0}
+.quiz-q:first-of-type{border-top:none;padding-top:4px}
+.quiz-q h4{font-size:14.5px;font-weight:800;display:flex;gap:10px;align-items:flex-start;line-height:1.45;margin-bottom:11px}
+.quiz-num{width:26px;height:26px;border-radius:9px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:11.5px;font-weight:800;flex:0 0 auto}
+.quiz-opts{display:grid;gap:8px;margin-left:36px}
+.qopt{text-align:left;background:#f8faff;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;transition:.18s;font-family:inherit}
+.qopt:hover:not(:disabled){border-color:rgba(61,90,150,.4);background:#eef3fb}
+.qopt.correct{background:#effaf4;border-color:#2e9e6b;color:#1d6a47;font-weight:800}
+.qopt.wrong{background:#fdf1f4;border-color:#d05a7e;color:#a32b52}
+.qopt:disabled{cursor:default}
+.quiz-expl{margin:10px 0 0 36px;font-size:12px;color:var(--muted);background:#f6f8fc;border-left:4px solid var(--rosa);border-radius:0 10px 10px 0;padding:10px 13px;display:none}
+.quiz-expl.show{display:block}
+.quiz-result{margin-top:18px;border-radius:16px;padding:18px 20px;background:var(--grad-soft);border:1px solid rgba(208,90,126,.25);display:none;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.quiz-result.show{display:flex}
+.quiz-result b{font-size:17px;color:var(--vino);display:block}
+.quiz-result span{font-size:12.5px;color:var(--muted)}
+
+/* ---------- Recursos y glosario ---------- */
+.rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.rec-card{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm);transition:.2s;color:var(--ink)}
+.rec-card:hover{transform:translateY(-3px);border-color:rgba(232,117,92,.45);box-shadow:var(--shadow)}
+.rec-card .tag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rosa)}
+.rec-card b{font-size:13.5px;font-weight:800;line-height:1.35}
+.rec-card span{font-size:11.5px;color:var(--muted)}
+.rec-card .linkline{font-size:11.5px;font-weight:700;color:var(--azul);word-break:break-word}
+.glosario-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.glo{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow-sm)}
+.glo b{display:block;font-size:12.5px;color:var(--azul);margin-bottom:3px;font-weight:800}
+.glo span{font-size:11.5px;color:var(--muted);line-height:1.45}
+
+/* ---------- Footer ---------- */
+.site-footer{background:linear-gradient(135deg,#1e2a3d 0%,#3d5a96 55%,#691b31 110%);color:#fff;padding:46px 0 26px;margin-top:20px}
+.foot-grid{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-start}
+.site-footer .logo-mark{box-shadow:none}
+.site-footer b{display:block;font-size:15px;margin-bottom:4px}
+.site-footer p,.site-footer small{color:rgba(255,255,255,.72);font-size:11.5px;max-width:520px;line-height:1.6}
+.site-footer .foot-col{display:grid;gap:5px}
+.site-footer a{color:#fff;font-size:11.5px;font-weight:700;opacity:.9}
+.site-footer a:hover{opacity:1;text-decoration:underline}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.16);margin-top:26px;padding-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:10.5px;color:rgba(255,255,255,.6)}
+
+/* ---------- Botón volver arriba y modal ---------- */
+.back-top{position:fixed;right:18px;bottom:18px;z-index:95;width:46px;height:46px;border-radius:50%;border:none;background:var(--grad);color:#fff;font-size:18px;cursor:pointer;box-shadow:0 10px 24px rgba(208,90,126,.38);opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s}
+.back-top.show{opacity:1;transform:none;pointer-events:auto}
+.modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-backdrop{position:absolute;inset:0;background:rgba(22,30,46,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.modal-dialog{position:relative;z-index:2;background:#fff;border-radius:20px;max-width:520px;width:100%;box-shadow:0 30px 70px rgba(0,0,0,.35);padding:26px;border-top:6px solid var(--rosa);animation:pop .25s ease both}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
+.modal-tag{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rosa)}
+.modal-dialog h4{font-size:16px;font-weight:800;margin:6px 0 8px;color:var(--vino)}
+.modal-snippet{background:#f6f8fc;border-left:4px solid var(--azul);border-radius:0 12px 12px 0;padding:13px 15px;font-size:13px;color:var(--ink);margin:10px 0}
+.modal-source{font-size:11.5px;color:var(--muted)}
+.modal-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:none;background:#f1f4f9;color:var(--ink);font-size:18px;cursor:pointer}
+.modal-close:hover{background:#fde3eb;color:var(--vino)}
+
+/* ---------- Animación de aparición ---------- */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.show{opacity:1;transform:none}
+.js .reveal[data-d="1"]{transition-delay:.08s}
+.js .reveal[data-d="2"]{transition-delay:.16s}
+.js .reveal[data-d="3"]{transition-delay:.24s}
+.js .reveal[data-d="4"]{transition-delay:.32s}
+
+/* ---------- Extras del blog ---------- */
+a.area{color:inherit;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+a.area:hover{transform:translateY(-3px);border-color:rgba(208,90,126,.5);box-shadow:var(--shadow-sm)}
+.num-badge{width:44px;height:44px;border-radius:14px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;flex:0 0 auto;box-shadow:0 6px 14px rgba(208,90,126,.28)}
+.area-txt{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:3px}
+.h-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.h-row .icon-badge{width:42px;height:42px;font-size:19px}
+.h-row h3{margin:0}
+.compare-wrap .tab-panel{margin-top:14px}
+.tab-panel .chat-demo{margin-top:0}
+.cuaderno-demo .tabs{gap:6px}
+.cuaderno-demo .tab{padding:8px 13px;font-size:11.5px}
+.demo-body .tab-panel{margin-top:12px}
+.media-14{aspect-ratio:16/11}
+.media-practica{aspect-ratio:4/3}
+.stack{display:grid;gap:18px}
+.mb14{margin-bottom:14px}
+.mt14{margin-top:14px}
+.mt22{margin-top:22px}
+.lessons-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px;font-size:12px;font-weight:700;color:var(--muted)}
+.lessons-line a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-weight:800;transition:.2s}
+.lessons-line a:hover{border-color:rgba(208,90,126,.5);background:#fdf0f4}
+.kbd-tip{display:inline-block;font-size:11.5px;font-weight:700;color:var(--vino);background:#fdf0f2;border:1px dashed rgba(105,27,49,.3);border-radius:10px;padding:8px 12px;margin-top:12px;line-height:1.55}
+.mark{background:linear-gradient(transparent 62%,rgba(232,117,92,.28) 0);font-weight:700}
+.demo-body .msg{font-size:12px;max-width:96%}
+.demo-body .msg .tag{font-size:9.5px}
+.fuente-item p b.case{display:block;font-size:11px;color:var(--rosa);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+details.faq{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 16px;margin-top:10px;box-shadow:var(--shadow-sm)}
+details.faq summary{cursor:pointer;list-style:none;padding:14px 0;font-size:13px;font-weight:800;color:var(--ink);display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";width:24px;height:24px;border-radius:50%;background:#fdf0f4;color:var(--rosa);display:grid;place-items:center;font-size:15px;font-weight:800;flex:0 0 auto}
+details.faq[open] summary::after{content:"–";background:var(--grad);color:#fff}
+details.faq .faq-body{font-size:12.5px;color:var(--muted);padding:0 0 14px;line-height:1.6;border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:620px){
+  .h-row{flex-wrap:wrap}
+  .hero-cta .btn{width:100%}
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:960px){
+  .hero-grid,.split,.split.wide-left,.practica{grid-template-columns:1fr}
+  .hero{padding-top:124px}
+  .stats{grid-template-columns:repeat(2,auto);gap:16px 30px}
+  .timeline{grid-template-columns:repeat(2,1fr)}
+  .principios,.areas-grid,.rec-grid{grid-template-columns:repeat(2,1fr)}
+  .flip-grid{grid-template-columns:repeat(2,1fr)}
+  .glosario-grid{grid-template-columns:repeat(2,1fr)}
+  .menu-btn{display:inline-grid;place-items:center}
+  .menu{position:absolute;top:64px;right:4vw;left:4vw;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:12px;display:none;flex-direction:column;align-items:stretch;gap:4px}
+  .menu.open{display:flex}
+  .menu a{padding:11px 14px;border-radius:11px}
+  .float-chip{display:none}
+  .practica .img-slot{max-width:560px}
+}
+@media (max-width:620px){
+  section{padding:62px 0}
+  .nav-cta{display:none}
+  .principios,.areas-grid,.rec-grid,.flip-grid,.glosario-grid,.vs-grid,.timeline{grid-template-columns:1fr}
+  .permisos-grid{grid-template-columns:1fr}
+  .quiz-opts,.quiz-expl{margin-left:0}
+  .quiz-card{padding:20px}
+  .practica{padding:24px 20px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .hero h1{letter-spacing:-1px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+}
+
+/* =========================================================
+   EXTRAS UNIDAD 2 · Chat fundamentado, modo agente y voz
+   ========================================================= */
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+.info-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:5px}
+.info-card .tag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rosa)}
+.info-card b{font-size:13.5px;font-weight:800;line-height:1.35}
+.info-card p{font-size:12px;color:var(--muted);line-height:1.55}
+.info-card .check{font-size:11.5px;font-weight:700;color:var(--azul);line-height:1.5}
+.info-card .warn{font-size:11.5px;font-weight:700;color:var(--vino);line-height:1.5}
+.info-card .big-ico{font-size:22px;line-height:1}
+
+/* ---------- Constructor de pregunta ---------- */
+.builder{display:grid;gap:13px;margin-top:12px}
+.part-chips{display:flex;flex-wrap:wrap;gap:8px}
+.part-chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:7px}
+.part-chip:hover{border-color:rgba(61,90,150,.4);color:var(--azul)}
+.part-chip.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 7px 16px rgba(208,90,126,.28)}
+.part-chip .tick{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:9px;line-height:1;flex:0 0 auto}
+.part-chip.active .tick{background:#fff;color:var(--rosa);border-color:#fff}
+.builder-preview{background:#f6f8fc;border:1px solid var(--line);border-left:5px solid var(--azul);border-radius:0 14px 14px 0;padding:16px 18px;font-size:14.5px;font-weight:700;line-height:1.55;color:var(--ink);min-height:86px}
+.builder-preview .q{color:var(--vino)}
+.builder-preview .miss{color:#a32b52;font-weight:800}
+.builder-status{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--muted)}
+.pill-state{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font-size:11px;font-weight:800;transition:.2s}
+.pill-state.ok{background:#eff8f3;color:#1d6a47;border:1px solid #bfe6d1}
+.pill-state.warn{background:#fdf2f5;color:#a32b52;border:1px solid #f2c6d2}
+.builder-tip{font-size:12px;color:var(--muted);line-height:1.55}
+
+/* ---------- Configurador del chat ---------- */
+.opt-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:11px}
+.opt-label{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rosa);min-width:128px}
+.opt-btn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-family:inherit;font-size:11.5px;font-weight:800;color:var(--ink);cursor:pointer;transition:.2s}
+.opt-btn:hover{border-color:rgba(61,90,150,.4);background:#f4f7fc}
+.opt-btn.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(208,90,126,.28)}
+.opt-btn.guia-on{background:linear-gradient(110deg,#3d5a96,#d05a7e);color:#fff;border-color:transparent}
+.instr-list{display:grid;gap:7px;margin-top:12px}
+.instr-item{display:flex;align-items:flex-start;gap:9px;font-size:12px;font-weight:600;background:#f6f8fc;border:1px solid var(--line);border-radius:11px;padding:9px 11px;cursor:pointer;transition:.2s}
+.instr-item:hover{border-color:rgba(208,90,126,.4)}
+.instr-item input{accent-color:var(--rosa);width:16px;height:16px;margin-top:1px;flex:0 0 auto}
+.instr-item.on{background:#fdf4f7;border-color:rgba(208,90,126,.35)}
+.cfg-chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 12px}
+.cfg-chip{background:#eff3fb;border:1px solid rgba(61,90,150,.18);color:var(--azul);border-radius:999px;padding:5px 11px;font-size:11px;font-weight:800}
+.cfg-chip.pink{background:#fdf0f4;border-color:rgba(208,90,126,.22);color:var(--rosa)}
+.cfg-chip.vino{background:#faf1f3;border-color:rgba(105,27,49,.18);color:var(--vino)}
+.cfg-chip.gray{background:#f4f6fb;border-color:var(--line);color:var(--muted)}
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.preset-btn{border:1px dashed rgba(105,27,49,.35);background:#fdf7f8;border-radius:12px;padding:8px 12px;font-family:inherit;font-size:11.5px;font-weight:800;color:var(--vino);cursor:pointer;transition:.2s}
+.preset-btn:hover{background:#f9e6ec;border-style:solid;transform:translateY(-1px)}
+.cfg-demo{margin-top:0}
+.cfg-demo .msg{max-width:100%}
+.typing-note{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rosa);margin-bottom:8px}
+
+/* ---------- Juego del agente ---------- */
+.juego-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 16px;box-shadow:var(--shadow-sm);transition:.2s}
+.juego-item p{font-size:12.5px;line-height:1.55}
+.juego-item p b{display:block;font-size:11px;color:var(--rosa);letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.juego-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.juego-opt{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-family:inherit;font-size:11.5px;font-weight:800;color:var(--ink);cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px}
+.juego-opt[data-eleccion="delegar"]:hover:not(:disabled){border-color:#2e9e6b;background:#effaf4}
+.juego-opt[data-eleccion="manual"]:hover:not(:disabled){border-color:#3d5a96;background:#eff3fb}
+.juego-opt:disabled{cursor:default;opacity:.55}
+.juego-opt.elegido{border-width:2px}
+.juego-item.ok{background:#f2fbf6;border-color:#bfe6d1}
+.juego-item.bad{background:#fdf2f5;border-color:#f2c6d2}
+.juego-feedback{font-size:12px;font-weight:600;margin-top:9px;display:none;line-height:1.5}
+.juego-item.ok .juego-feedback,.juego-item.bad .juego-feedback{display:block}
+
+/* ---------- Supervisor en 3 momentos ---------- */
+.superv-step{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)}
+.superv-step:first-child{border-top:none;padding-top:2px}
+.superv-num{width:32px;height:32px;border-radius:10px;background:var(--grad);color:#fff;font-size:12.5px;font-weight:800;display:grid;place-items:center;flex:0 0 auto}
+.superv-step b{font-size:12.5px;display:block}
+.superv-step p{font-size:12px;color:var(--muted);line-height:1.55;margin-top:2px}
+
+/* ---------- Teléfono / voz ---------- */
+.phone-wrap{display:flex;justify-content:center}
+.phone{width:min(280px,100%);background:linear-gradient(160deg,#2c4474,#3d5a96 55%,#691b31);border-radius:38px;padding:11px;box-shadow:0 20px 44px rgba(30,42,61,.26);position:relative}
+.phone::before{content:"";position:absolute;top:19px;left:50%;transform:translateX(-50%);width:84px;height:17px;border-radius:999px;background:#1e2a3d;z-index:3}
+.phone-screen{background:#fff;border-radius:28px;overflow:hidden;min-height:408px;display:flex;flex-direction:column}
+.phone-top{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;color:var(--azul);background:#f4f7fc;border-bottom:1px solid var(--line);padding:27px 14px 9px}
+.phone-top .dotp{width:8px;height:8px;border-radius:50%;background:var(--coral);flex:0 0 auto}
+.phone-body{padding:13px 14px 14px;display:flex;flex-direction:column;gap:9px;flex:1}
+.phone-bubble{font-size:11.5px;line-height:1.5;padding:10px 12px;border-radius:14px;max-width:96%}
+.phone-bubble.user{align-self:flex-end;background:var(--azul);color:#fff;border-bottom-right-radius:4px;font-weight:600}
+.phone-bubble.bot{align-self:flex-start;background:#f6f8fc;border:1px solid var(--line);border-left:4px solid var(--coral);color:var(--ink);border-bottom-left-radius:4px}
+.phone-bubble.bot .tag{display:inline-flex;align-items:center;gap:6px;font-size:9px;font-weight:800;padding:3px 9px;border-radius:999px;margin-top:7px;text-transform:uppercase;letter-spacing:.05em;background:#e1e8f6;color:var(--azul)}
+.phone-bubble[hidden]{display:none}
+.phone-hint{font-size:10.5px;font-weight:700;color:var(--muted);text-align:center;line-height:1.45;min-height:30px}
+.mic-btn{margin:2px auto 0;width:62px;height:62px;border-radius:50%;border:none;cursor:pointer;background:var(--grad);color:#fff;font-size:23px;display:grid;place-items:center;box-shadow:0 10px 24px rgba(208,90,126,.38);transition:transform .2s,box-shadow .2s}
+.mic-btn:hover:not(:disabled){transform:scale(1.06)}
+.mic-btn:disabled{opacity:.85;cursor:wait}
+.phone.listening .mic-btn{animation:pulseMic 1s ease-in-out infinite}
+@keyframes pulseMic{50%{box-shadow:0 0 0 12px rgba(208,90,126,.18),0 10px 24px rgba(208,90,126,.38)}}
+.wave{display:none;align-items:flex-end;justify-content:center;gap:4px;height:26px}
+.phone.listening .wave{display:flex}
+.wave i{display:block;width:4px;height:8px;border-radius:99px;background:var(--grad);animation:wavebar .8s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.12s}.wave i:nth-child(3){animation-delay:.24s}.wave i:nth-child(4){animation-delay:.36s}.wave i:nth-child(5){animation-delay:.48s}
+@keyframes wavebar{50%{height:24px}}
+.voz-uso{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:4px}
+.voz-uso .tag{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--rosa)}
+.voz-uso b{font-size:13px;font-weight:800}
+.voz-uso p{font-size:11.5px;color:var(--muted);line-height:1.5}
+.voz-uso .do{color:#1d6a47;font-weight:700}
+.voz-uso .don{color:var(--vino);font-weight:700}
+.quote-band{background:linear-gradient(110deg,#3d5a96,#d05a7e 60%,#e8755c);color:#fff;border-radius:18px;padding:20px 22px;font-size:13.5px;font-weight:700;line-height:1.55;position:relative;overflow:hidden;box-shadow:0 12px 28px rgba(61,90,150,.22)}
+.quote-band::before{content:"“";position:absolute;right:16px;top:-14px;font-size:96px;opacity:.16;font-weight:800;line-height:1}
+.quote-band small{display:block;margin-top:6px;font-size:10.5px;font-weight:800;opacity:.86;letter-spacing:.06em;text-transform:uppercase}
+.badge-line{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.badge-soft{display:inline-flex;align-items:center;gap:6px;background:#f4f6fb;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:11px;font-weight:800;color:var(--azul)}
+.badge-soft.pink{background:#fdf0f4;border-color:rgba(208,90,126,.25);color:var(--rosa)}
+
+@media (max-width:960px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  .grid-4,.grid-2{grid-template-columns:1fr}
+  .opt-label{min-width:100%}
+  .part-chip{font-size:11.5px;padding:8px 12px}
+  .builder-preview{font-size:13.5px}
+}
+
+/* ==== TEORIA, EJEMPLOS Y CASOS ==== */
+.subhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:36px 0 6px}
+.subhead .kicker{margin:0}
+.subhead h3{font-size:clamp(1.25rem,2vw,1.55rem);font-weight:800;letter-spacing:-.4px;line-height:1.25;margin:0}
+.sublead{color:var(--muted);font-size:13.5px;max-width:880px;margin-bottom:14px}
+.teoria-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.teoria-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-sm);position:relative}
+.teoria-card .num{display:inline-grid;place-items:center;min-width:34px;height:24px;padding:0 9px;border-radius:999px;background:#eff3fb;color:var(--azul);font-size:10px;font-weight:800;letter-spacing:.04em;margin-bottom:7px}
+.teoria-card h4{font-size:14px;font-weight:800;line-height:1.35;margin:0 0 6px}
+.teoria-card p{font-size:12.5px;line-height:1.62;color:var(--muted)}
+.teoria-card p + p{margin-top:6px}
+.teoria-card ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px;font-size:12.5px;line-height:1.56;color:var(--muted)}
+.teoria-card li::marker{color:var(--rosa)}
+.teoria-card strong{color:var(--ink)}
+.teoria-card.alt{background:#f7f9fd}
+.teoria-card.pink{background:#fdf7f9}
+.teoria-card.warm{background:#fffaf7}
+.ejemplo{display:grid;grid-template-columns:auto 1fr;gap:14px;background:linear-gradient(120deg,#eff3fb,#fdf0f4 60%,#fff3ee);border:1px solid #e6dfef;border-radius:18px;padding:18px 20px;margin-top:16px}
+.ejemplo .ico{width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:20px;box-shadow:var(--shadow-sm)}
+.ejemplo .k{font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--rosa);display:block;margin-bottom:3px}
+.ejemplo h4{font-size:14px;font-weight:800;margin:0 0 5px;color:var(--vino);line-height:1.35}
+.ejemplo p{font-size:12.5px;line-height:1.62;color:var(--ink)}
+.ejemplo p + p{margin-top:6px}
+.ejemplo .aprende{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(105,27,49,.2);font-size:12px;font-weight:700;color:var(--azul);line-height:1.55}
+.mini-caso{background:#fff;border:1px solid var(--line);border-left:5px solid var(--coral);border-radius:0 16px 16px 0;padding:16px 18px;margin-top:16px;box-shadow:var(--shadow-sm)}
+.mini-caso .k{font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--coral);display:block;margin-bottom:3px}
+.mini-caso h4{font-size:14px;font-weight:800;margin:0 0 5px}
+.mini-caso p{font-size:12.5px;line-height:1.62;color:var(--muted)}
+.mini-caso p b{color:var(--ink)}
+.mini-caso .res{display:inline-block;margin-top:8px;background:#eff8f3;color:#1d6a47;border:1px solid #bfe6d1;border-radius:10px;padding:7px 11px;font-size:11.5px;font-weight:700;line-height:1.5}
+.caso-hero{background:linear-gradient(135deg,#2c4474,#3d5a96 48%,#691b31);color:#fff;border-radius:26px;padding:28px 30px;box-shadow:0 20px 46px rgba(44,68,116,.3);display:grid;grid-template-columns:1fr 1.04fr;gap:26px;align-items:start;position:relative;overflow:hidden}
+.caso-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(360px 240px at 96% 0%,rgba(232,117,92,.4),transparent 68%),radial-gradient(300px 220px at 0% 100%,rgba(208,90,126,.34),transparent 70%);pointer-events:none}
+.caso-hero > *{position:relative;z-index:2}
+.caso-hero .kicker{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32);color:#fff}
+.caso-hero h3{font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:800;line-height:1.2;margin:12px 0 8px;letter-spacing:-.5px}
+.caso-hero p{font-size:13px;line-height:1.62;color:rgba(255,255,255,.92)}
+.caso-hero .meta-caso{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.caso-hero .meta-caso span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700}
+.caso-hero ol.pasos{list-style:none;padding:0;margin:0;display:grid;gap:8px;counter-reset:paso}
+.caso-hero ol.pasos li{counter-increment:paso;display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:9px 12px;font-size:12.3px;line-height:1.5}
+.caso-hero ol.pasos li::before{content:counter(paso);flex:0 0 22px;height:22px;border-radius:50%;background:#fff;color:var(--vino);font-size:10.5px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.caso-resultado{margin-top:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);border-radius:13px;padding:12px 14px;font-size:12.3px;line-height:1.55}
+.caso-resultado b{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;color:#ffd9cf}
+.casos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.caso-mini{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:6px}
+.caso-mini .tag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rosa)}
+.caso-mini h4{font-size:13.5px;font-weight:800;line-height:1.35;margin:0}
+.caso-mini p{font-size:12px;line-height:1.58;color:var(--muted)}
+.caso-mini p b{color:var(--ink)}
+.caso-mini .res{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);font-size:11.5px;font-weight:700;color:#1d6a47;line-height:1.5}
+.caso-sec{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 26px;box-shadow:var(--shadow-sm);margin-top:22px;align-items:start}
+.caso-sec h3{font-size:clamp(1.2rem,2vw,1.5rem);font-weight:800;line-height:1.25;margin:10px 0 8px;letter-spacing:-.3px}
+.caso-sec p{font-size:13px;line-height:1.62;color:var(--muted)}
+.caso-sec ol{list-style:none;padding:0;margin:0;display:grid;gap:8px;counter-reset:paso2}
+.caso-sec ol li{counter-increment:paso2;display:flex;gap:10px;align-items:flex-start;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:12.3px;line-height:1.5;color:var(--ink)}
+.caso-sec ol li::before{content:counter(paso2);flex:0 0 22px;height:22px;border-radius:50%;background:var(--grad);color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.tabla-guia{width:100%;border-collapse:collapse;margin-top:14px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm);font-size:12px}
+.tabla-guia th{background:#3d5a96;color:#fff;text-align:left;padding:10px 12px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+.tabla-guia td{padding:9px 12px;border-bottom:1px solid var(--line);line-height:1.5;vertical-align:top;color:var(--muted)}
+.tabla-guia td:first-child{color:var(--ink);font-weight:700}
+.tabla-guia tr:last-child td{border-bottom:none}
+.tabla-guia tr:nth-child(even) td{background:#f9fafd}
+.plantillas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.plantilla{background:#fff;border:1px dashed rgba(61,90,150,.35);border-radius:14px;padding:14px 16px}
+.plantilla b{display:block;font-size:12.5px;color:var(--azul);margin-bottom:3px}
+.plantilla span{display:block;font-size:11.5px;color:var(--muted);line-height:1.5}
+.plantilla em{display:block;font-style:normal;margin-top:5px;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--rosa)}
+@media (max-width:960px){
+  .caso-hero,.caso-sec{grid-template-columns:1fr}
+  .casos-grid,.plantillas-grid{grid-template-columns:repeat(2,1fr)}
+  .teoria-grid{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .casos-grid,.plantillas-grid{grid-template-columns:1fr}
+  .ejemplo{grid-template-columns:1fr}
+  .tabla-guia{font-size:11px}
+  .tabla-guia th,.tabla-guia td{padding:8px 9px}
+  .caso-hero{padding:22px 18px}
+}
+
+</style>
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+
+<!-- ===================== BARRA SUPERIOR ===================== -->
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#inicio" aria-label="Asistente de documentos con IA, Unidad 2">
+      <span class="logo-mark">IA</span>
+      <span class="brand-text">Asistente de documentos con IA<small>ICATHI 4.0 · Unidad 2</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav class="menu" id="menu" aria-label="Secciones de la Unidad 2">
+      <a href="#inicio" class="active">Inicio</a>
+      <a href="#tema1">2.1 Consultas</a>
+      <a href="#tema2">2.2 Chat</a>
+      <a href="#tema3">2.3 Agente</a>
+      <a href="#tema4">2.4 Voz</a>
+      <a href="#casos">Casos</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><span class="dot"></span> Unidad 2 · Asistente de documentos con IA</span>
+      <h1>Tu cuaderno responde:<br><span class="grad-text">pregunta mejor y verifica</span></h1>
+      <p class="lead">Con las fuentes ya ordenadas, es momento de hacerlas hablar. Aprende a consultar toda la base o un subconjunto, configurar el chat a tu favor, delegar tareas al modo agente y llevar el cuaderno a donde ocurre el trabajo: tu teléfono.</p>
+      <div class="meta">
+        <span>⏱ 10 horas</span>
+        <span>📚 4 temas</span>
+        <span>🧩 Quiz y cuestionario</span>
+        <span>🎤 Modo agente y voz</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#tema1">Empezar por el Tema 2.1 →</a>
+        <a class="btn btn-ghost" href="#quiz">Ponerme a prueba</a>
+        <a class="btn btn-ghost" href="#casos">Casos prácticos</a>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal" data-d="1">
+      <div class="img-slot hero-img">
+        <img src="../img/hero_unidad2.png" alt="Persona conversando con su cuaderno digital: chat con citas, controles de configuración, modo agente y consulta por voz en el teléfono" onload="this.closest('.img-slot').classList.add('has-img')" onerror="this.remove()">
+        <div class="fallback" aria-hidden="true">
+          <svg viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración de un chat fundamentado con citas, un panel de configuración y un teléfono con consulta por voz">
+            <defs>
+              <linearGradient id="u2bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3d5a96"/><stop offset=".55" stop-color="#d05a7e"/><stop offset="1" stop-color="#e8755c"/>
+              </linearGradient>
+              <linearGradient id="u2card" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffffff" stop-opacity=".97"/><stop offset="1" stop-color="#fbf1f5" stop-opacity=".94"/>
+              </linearGradient>
+              <linearGradient id="u2grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3d5a96"/><stop offset=".55" stop-color="#d05a7e"/><stop offset="1" stop-color="#e8755c"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="440" fill="url(#u2bg)"/>
+            <circle cx="566" cy="56" r="132" fill="#ffffff" opacity=".11"/>
+            <circle cx="56" cy="402" r="150" fill="#ffffff" opacity=".08"/>
+            <circle cx="606" cy="396" r="72" fill="#ffffff" opacity=".12"/>
+            <rect x="40" y="44" width="560" height="352" rx="24" fill="url(#u2card)"/>
+            <path d="M40 68a24 24 0 0 1 24-24h512a24 24 0 0 1 24 24v24H40z" fill="#2c4474"/>
+            <circle cx="68" cy="68" r="6" fill="#e8755c"/><circle cx="88" cy="68" r="6" fill="#ffffff" opacity=".5"/><circle cx="108" cy="68" r="6" fill="#ffffff" opacity=".5"/>
+            <rect x="138" y="60" width="182" height="16" rx="8" fill="#ffffff" opacity=".22"/>
+            <circle cx="572" cy="68" r="8" fill="#ffffff" opacity=".3"/>
+            <!-- Burbuja usuario 1 -->
+            <rect x="196" y="106" width="192" height="44" rx="14" fill="#3d5a96"/>
+            <rect x="210" y="117" width="120" height="6" rx="3" fill="#ffffff" opacity=".82"/>
+            <rect x="210" y="129" width="150" height="6" rx="3" fill="#ffffff" opacity=".55"/>
+            <!-- Respuesta con citas -->
+            <rect x="62" y="160" width="304" height="76" rx="14" fill="#ffffff" stroke="#f0d5de"/>
+            <rect x="76" y="174" width="210" height="7" rx="3.5" fill="#3d5a96" opacity=".62"/>
+            <rect x="76" y="187" width="262" height="7" rx="3.5" fill="#3d5a96" opacity=".42"/>
+            <rect x="76" y="200" width="180" height="7" rx="3.5" fill="#3d5a96" opacity=".42"/>
+            <rect x="76" y="215" width="34" height="11" rx="5.5" fill="#fdf0f4" stroke="#d05a7e"/>
+            <circle cx="86" cy="220.5" r="3" fill="#d05a7e"/>
+            <rect x="118" y="215" width="34" height="11" rx="5.5" fill="#fff3ee" stroke="#e8755c"/>
+            <circle cx="128" cy="220.5" r="3" fill="#e8755c"/>
+            <rect x="258" y="216" width="94" height="8" rx="4" fill="#d05a7e" opacity=".35"/>
+            <!-- Burbuja usuario 2 -->
+            <rect x="226" y="246" width="162" height="38" rx="14" fill="#3d5a96"/>
+            <rect x="240" y="256" width="102" height="6" rx="3" fill="#ffffff" opacity=".8"/>
+            <rect x="240" y="267" width="74" height="5" rx="2.5" fill="#ffffff" opacity=".5"/>
+            <!-- Respuesta 2 -->
+            <rect x="62" y="292" width="322" height="64" rx="14" fill="#ffffff" stroke="#f0d5de"/>
+            <rect x="76" y="305" width="230" height="7" rx="3.5" fill="#3d5a96" opacity=".6"/>
+            <rect x="76" y="318" width="186" height="7" rx="3.5" fill="#3d5a96" opacity=".4"/>
+            <rect x="76" y="334" width="46" height="11" rx="5.5" fill="#eff8f3" stroke="#2e9e6b"/>
+            <rect x="130" y="334" width="86" height="11" rx="5.5" fill="#eff3fb" stroke="#3d5a96" opacity=".7"/>
+            <!-- Panel de configuración -->
+            <rect x="414" y="104" width="162" height="128" rx="16" fill="#ffffff" stroke="#e3e8f2"/>
+            <rect x="428" y="116" width="74" height="8" rx="4" fill="#d05a7e"/>
+            <rect x="428" y="138" width="134" height="6" rx="3" fill="#e9eef7"/>
+            <rect x="428" y="138" width="88" height="6" rx="3" fill="url(#u2grad)"/>
+            <circle cx="516" cy="141" r="7" fill="#ffffff" stroke="#d05a7e" stroke-width="3"/>
+            <rect x="428" y="160" width="134" height="6" rx="3" fill="#e9eef7"/>
+            <rect x="428" y="160" width="46" height="6" rx="3" fill="url(#u2grad)"/>
+            <circle cx="474" cy="163" r="7" fill="#ffffff" stroke="#3d5a96" stroke-width="3"/>
+            <rect x="428" y="184" width="40" height="18" rx="9" fill="#d05a7e"/>
+            <circle cx="458" cy="193" r="6" fill="#ffffff"/>
+            <rect x="476" y="188" width="64" height="8" rx="4" fill="#3d5a96" opacity=".3"/>
+            <rect x="428" y="212" width="110" height="8" rx="4" fill="#3d5a96" opacity=".22"/>
+            <!-- Teléfono -->
+            <rect x="456" y="248" width="104" height="170" rx="24" fill="#1e2a3d"/>
+            <rect x="464" y="258" width="88" height="150" rx="17" fill="#ffffff"/>
+            <rect x="490" y="264" width="36" height="7" rx="3.5" fill="#1e2a3d" opacity=".25"/>
+            <rect x="474" y="282" width="56" height="20" rx="8" fill="#3d5a96"/>
+            <rect x="480" y="289" width="34" height="5" rx="2.5" fill="#ffffff" opacity=".75"/>
+            <rect x="474" y="308" width="68" height="26" rx="8" fill="#f4f7fc" stroke="#e3e8f2"/>
+            <rect x="481" y="315" width="44" height="5" rx="2.5" fill="#3d5a96" opacity=".5"/>
+            <rect x="481" y="324" width="28" height="4" rx="2" fill="#d05a7e" opacity=".65"/>
+            <rect x="486" y="344" width="4" height="10" rx="2" fill="#3d5a96"/><rect x="493" y="340" width="4" height="16" rx="2" fill="#d05a7e"/><rect x="500" y="336" width="4" height="22" rx="2" fill="#e8755c"/><rect x="507" y="340" width="4" height="16" rx="2" fill="#d05a7e"/><rect x="514" y="344" width="4" height="10" rx="2" fill="#3d5a96"/>
+            <circle cx="508" cy="384" r="15" fill="url(#u2grad)"/>
+            <rect x="504" y="375" width="8" height="12" rx="4" fill="#ffffff"/>
+            <path d="M500 384a8 8 0 0 0 16 0M508 392v5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+            <g fill="#ffffff" opacity=".92">
+              <path d="M600 112l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+              <path d="M32 136l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".75"/>
+            </g>
+          </svg>
+        </div>
+        <span class="cap sin-img">Pregunta, configura, delega y consulta por voz</span>
+        <span class="cap con-img">Así se conversa con un cuaderno fundamentado</span>
+      </div>
+      <div class="float-chip chip1"><span>💬</span><div><small>Chat fundamentado</small>Cita y verifica</div></div>
+      <div class="float-chip chip2"><span>🤖</span><div><small>Modo agente</small>Planea y compara</div></div>
+      <div class="float-chip chip3"><span>🎙️</span><div><small>Voz</small>Consulta en campo</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RUTA DE APRENDIZAJE ===================== -->
+<section id="ruta" class="section-alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Tu ruta de aprendizaje</span>
+      <h2>Cuatro temas para pasar de «preguntar» a <span class="grad-text">obtener respuestas que puedes usar</span></h2>
+      <p>La Unidad 1 te dejó un cuaderno con fuentes confiables. La Unidad 2 te enseña a interrogarlo: qué preguntar, cómo configurar el chat, cómo delegar tareas al modo agente y cómo consultarlo por voz sin perder el control.</p>
+    </div>
+
+    <div class="areas-grid">
+      <a class="area reveal" href="#tema1">
+        <div class="num-badge">2.1</div>
+        <div><b>Consultas y selección de fuentes</b><div class="area-txt">Toda la base o un subconjunto, anatomía de una buena pregunta, citas en contexto, historial y preguntas compuestas.</div></div>
+      </a>
+      <a class="area reveal" data-d="1" href="#tema2">
+        <div class="num-badge">2.2</div>
+        <div><b>Configuración del chat y aprendizaje</b><div class="area-txt">Rol y estilo, guía de aprendizaje, instrucciones personalizadas, longitud y formato de respuesta.</div></div>
+      </a>
+      <a class="area reveal" data-d="2" href="#tema3">
+        <div class="num-badge">2.3</div>
+        <div><b>Chat agéntico e investigación dinámica</b><div class="area-txt">Planea, contrasta documentos, incorpora fuentes sobre la marcha, ejecuta código y supervisa cada paso.</div></div>
+      </a>
+      <a class="area reveal" href="#tema4">
+        <div class="num-badge">2.4</div>
+        <div><b>Interacción por voz desde el móvil</b><div class="area-txt">Consulta el cuaderno hablando desde el teléfono: usos en campo, límites, accesibilidad y verificación posterior.</div></div>
+      </a>
+      <a class="area reveal" data-d="2" href="#quiz">
+        <div class="num-badge">✓</div>
+        <div><b>Quiz final de 10 retos</b><div class="area-txt">Comprueba lo aprendido con preguntas de los cuatro temas y retroalimentación inmediata.</div></div>
+      </a>
+    </div>
+
+    <div class="alert blue reveal">
+      <div><strong>¿Cómo se evalúa la unidad?</strong> Con el cuestionario oficial de 21 preguntas y la Práctica 2 «Interroga tu cuaderno» (individual, 1 h 30 min, 9 evidencias), que se entrega en Moodle y vale el 80 % de la calificación de la unidad.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TEMA 2.1 ===================== -->
+<section id="tema1">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Tema 2.1</span>
+      <h2>Consultas y selección de fuentes: <span class="grad-text">preguntar es diseñar</span></h2>
+      <p>El chat no es una caja de respuestas: es un instrumento de lectura asistida que permite interrogar documentos, comparar cifras y detectar contradicciones en minutos. La calidad de la respuesta depende de dos cosas: la calidad de tus fuentes y la precisión de tu pregunta.</p>
+    </div>
+
+    <div class="split wide-left">
+      <div class="card reveal" id="preguntaBuilder">
+        <div class="h-row">
+          <div class="icon-badge">🧩</div>
+          <h3 class="h">Constructor de una buena pregunta</h3>
+        </div>
+        <p class="muted" style="font-size:13px">Una pregunta útil indica <strong>tema, periodo, fuente y formato de salida</strong>. Activa o desactiva las fichas y observa cómo cambia:</p>
+        <div class="builder">
+          <div class="part-chips" role="group" aria-label="Elementos de una buena pregunta">
+            <button class="part-chip active" type="button" data-parte="fuente" aria-pressed="true"><span class="tick">✓</span> 📚 Fuente</button>
+            <button class="part-chip active" type="button" data-parte="tema" aria-pressed="true"><span class="tick">✓</span> 🎯 Tema</button>
+            <button class="part-chip active" type="button" data-parte="periodo" aria-pressed="true"><span class="tick">✓</span> 📅 Periodo</button>
+            <button class="part-chip active" type="button" data-parte="formato" aria-pressed="true"><span class="tick">✓</span> 📋 Formato</button>
+          </div>
+          <div class="builder-preview" id="preguntaPreview" aria-live="polite">Según la Lista de precios 2026, ¿cuál es el precio de mayoreo del producto A vigente en 2026? Respóndeme en una tabla.</div>
+          <div class="builder-status">
+            <span class="pill-state ok" id="preguntaEstado">✓ 4 de 4 · Pregunta precisa</span>
+            <span class="builder-tip" id="preguntaTip">Tema, periodo, fuente y formato: el cuaderno sabe dónde buscar y puede darte un dato utilizable con cita.</span>
+          </div>
+        </div>
+        <div class="kbd-tip">💡 Prueba apagar una ficha: sin ella, la pregunta se vuelve ambigua y la respuesta, genérica. También puedes pedir el nivel de certeza: «indica si el dato aparece en más de una fuente o solo en una».</div>
+      </div>
+
+      <div class="card reveal" data-d="1">
+        <div class="h-row">
+          <div class="icon-badge">🌐</div>
+          <h3 class="h">¿Toda la base o un subconjunto?</h3>
+        </div>
+        <p class="muted" style="font-size:13px">Elegir el subconjunto correcto es la primera decisión de cada consulta: acota el ruido, mejora la precisión y hace que las citas sean útiles.</p>
+        <div class="chat-demo">
+          <div class="msg user">¿Alguna fuente contradice la fecha de vencimiento del producto?</div>
+          <div class="msg bot good">Es una pregunta de contexto: conviene consultar <strong>toda la base</strong> para comparar documentos y detectar contradicciones.<div class="tag good">Toda la base · visión general</div></div>
+        </div>
+        <div class="chat-demo">
+          <div class="msg user">Según el contrato firmado en marzo del cliente A, ¿qué penalización aplica por cancelar con menos de 48 horas?</div>
+          <div class="msg bot good">Menciona un nombre propio: selecciona <strong>solo las fuentes de ese cliente</strong> para obtener la cláusula exacta.<button class="cite-btn" type="button" data-cita="1" aria-label="Abrir cita de ejemplo">1</button><div class="tag good">Subconjunto · dato exacto con cita</div></div>
+        </div>
+        <div class="kbd-tip">⭐ Regla práctica: si la pregunta menciona un nombre propio, selecciona las fuentes de ese nombre; si es de contexto, usa toda la base. Si eliges varias, menciónalas en la pregunta.</div>
+      </div>
+    </div>
+
+    <div class="quote-band mt22 reveal">
+      «Preguntar bien es diseñar: una pregunta acotada, con periodo, producto y documento, produce un dato utilizable; una pregunta ambigua produce una respuesta genérica.»
+      <small>El cambio no es de herramienta, es de pregunta.</small>
+    </div>
+
+    <h3 class="h mt22 reveal">Cuatro tipos de pregunta que conviene dominar</h3>
+    <div class="grid-4">
+      <div class="info-card reveal">
+        <span class="tag">Dato exacto</span>
+        <b>🎯 Cifra o fecha</b>
+        <p>«¿Cuál es el plazo de entrega del proveedor A?»</p>
+        <span class="check">✓ Abre la cita y revisa la fecha del documento.</span>
+      </div>
+      <div class="info-card reveal" data-d="1">
+        <span class="tag">Comparación</span>
+        <b>⚖️ Elegir entre opciones</b>
+        <p>«Compara precios y garantías de A y B.»</p>
+        <span class="check">✓ Pide que cite ambos documentos y fija los mismos criterios.</span>
+      </div>
+      <div class="info-card reveal" data-d="2">
+        <span class="tag">Síntesis</span>
+        <b>🧠 Entender un tema extenso</b>
+        <p>«Resume en cinco puntos la norma de etiquetado.»</p>
+        <span class="check">✓ Pide el formato y cuida que no se pierdan cifras.</span>
+      </div>
+      <div class="info-card reveal" data-d="3">
+        <span class="tag">Contradicciones</span>
+        <b>🚨 Detectar riesgos</b>
+        <p>«¿Alguna fuente contradice la fecha de vencimiento?»</p>
+        <span class="check">✓ Revisa fechas y jerarquía; documenta el conflicto en una nota.</span>
+      </div>
+    </div>
+
+    <div class="split mt22">
+      <div class="card reveal">
+        <div class="h-row">
+          <div class="icon-badge">📖</div>
+          <h3 class="h">Citas: leer el fragmento y su contexto</h3>
+        </div>
+        <ol class="small-list" style="padding-left:20px">
+          <li><strong>Pasa el cursor</strong> sobre la cita para ver el texto citado completo.</li>
+          <li><strong>Selecciónala</strong> para abrir el documento en el punto exacto.</li>
+          <li><strong>Lee el párrafo completo</strong>, la fecha del documento y las condiciones que lo acompañan.</li>
+          <li><strong>Compara:</strong> si el dato aparece en dos documentos, pide la comparación y la fecha de cada uno.</li>
+        </ol>
+        <div class="alert blue" style="margin-top:16px">
+          <div><strong>Cifras y fechas.</strong> Indica la unidad (pesos, dólares, miles), el periodo y la fuente exacta. Una cifra correcta fuera de contexto produce una decisión incorrecta.</div>
+        </div>
+        <div class="kbd-tip">🔁 <strong>Preguntas compuestas y de seguimiento:</strong> ordénalas por pasos («primero compara plazos; después calcula el costo total; al final recomienda»). Si la respuesta es general, acota: «de los tres proveedores, ¿cuál tiene la garantía más larga y qué cláusula la limita?». Guarda las preguntas que funcionaron: un banco de cinco o seis resuelve la mayor parte del trabajo cotidiano.</div>
+      </div>
+
+      <div class="card reveal" data-d="1">
+        <div class="h-row">
+          <div class="icon-badge">⚠️</div>
+          <h3 class="h">Errores frecuentes al citar</h3>
+        </div>
+        <ul class="small-list" style="padding-left:20px">
+          <li><strong>Citar sin abrir.</strong> Es el error más común: el número entre corchetes no es adorno, es una invitación a comprobar.</li>
+          <li><strong>Confundir la fuente con tu conclusión.</strong> El documento dice una cifra; la interpretación es tuya y deben distinguirse.</li>
+          <li><strong>Citar un resumen en vez del original.</strong> Antes de llevar una cita a un informe, verifica la fecha y abre el fragmento completo.</li>
+          <li><strong>Usar una versión antigua.</strong> Si hay fechas distintas, pide la comparación de versiones.</li>
+        </ul>
+        <div class="alert" style="margin-top:16px">
+          <div><strong>Sugerencias e historial.</strong> El cuaderno propone preguntas de seguimiento: son útiles para explorar, pero no sustituyen tu pregunta propia. El historial se conserva, es privado y se puede borrar. Guardar una respuesta como nota conserva sus tablas y citas activas.</div>
+        </div>
+      </div>
+    </div>
+
+<div class="subhead reveal">
+  <span class="kicker">Teoría esencial · Tema 2.1</span>
+  <h3>Preguntar es diseñar: cómo se construye una consulta</h3>
+</div>
+<p class="sublead reveal">El chat puede trabajar con toda la base o con una parte. Elegir el subconjunto correcto es la primera decisión de cada consulta: acota el ruido, mejora la precisión y hace que las citas sean útiles. La regla de la unidad: primero investiga para reunir; después pregunta para entender. Una pregunta ambigua produce una respuesta genérica; una pregunta acotada, con periodo, producto y documento, produce un dato utilizable.</p>
+<div class="teoria-grid">
+  <div class="teoria-card reveal">
+    <span class="num">2.1.1 – 2.1.2</span>
+    <h4>Toda la base o un subconjunto; anatomía de la buena pregunta</h4>
+    <p>Preguntar a <strong>toda la base</strong> sirve para visiones generales, comparaciones entre documentos y detección de contradicciones. Preguntar a un <strong>subconjunto</strong> sirve para datos exactos de un cliente, un proveedor o una norma específica. Regla práctica: si la pregunta menciona un nombre propio, selecciona las fuentes de ese nombre; si es de contexto, usa toda la base.</p>
+    <p>Una pregunta útil indica <strong>tema, periodo, fuente y formato de salida</strong>. Ejemplo: «Según la lista de precios 2026, ¿cuál es el precio de mayoreo del producto A y desde cuándo está vigente? Respóndeme en una tabla». También funciona pedir el nivel de certeza: «indica si el dato aparece en más de una fuente o solo en una».</p>
+  </div>
+  <div class="teoria-card alt reveal" data-d="1">
+    <span class="num">2.1.3 – 2.1.4</span>
+    <h4>Citas: leer el fragmento y su contexto; sugerencias e historial</h4>
+    <p>Al pasar el cursor sobre una cita se muestra el texto citado completo; al seleccionarla, se abre el documento en el punto exacto. Ese movimiento de dos pasos es el corazón de la confianza en el sistema. Leer solo el fragmento puede engañar: revisa el párrafo completo, la fecha del documento y las condiciones que lo acompañan.</p>
+    <p>El cuaderno propone <strong>preguntas de seguimiento</strong>: son útiles para explorar, pero no sustituyen la pregunta propia. El <strong>historial</strong> se conserva y es privado; se puede borrar desde el menú del panel de chat. Guardar una respuesta como nota conserva tablas y citas en las que se puede hacer clic.</p>
+  </div>
+  <div class="teoria-card reveal">
+    <span class="num">2.1.5 – 2.1.6</span>
+    <h4>Preguntas compuestas, seguimiento y errores al citar</h4>
+    <p>Las preguntas compuestas piden comparar, calcular y recomendar; funcionan si se ordenan por pasos: «primero compara los plazos; después calcula el costo total; al final recomienda la opción con menor riesgo». Si la primera respuesta es general, se acota: «de los tres proveedores, ¿cuál tiene la garantía más larga y qué cláusula la limita?». Guarda las preguntas que funcionaron: un banco de cinco o seis resuelve la mayor parte del trabajo cotidiano.</p>
+    <p><strong>Errores frecuentes al citar:</strong> citar sin abrir; confundir la fuente citada con la conclusión propia; citar un resumen en lugar del documento original; usar una versión antigua. Antes de incluir una cita en un informe, verifica la fecha y abre el fragmento completo.</p>
+  </div>
+  <div class="teoria-card pink reveal" data-d="1">
+    <span class="num">2.1.7 – 2.1.8</span>
+    <h4>Cifras, fechas, periodos y versiones</h4>
+    <p>Las cifras y las fechas son el terreno donde más errores se cometen. Indica la <strong>unidad</strong> (pesos, dólares, miles), el <strong>periodo</strong> y la <strong>fuente exacta</strong>. Si el dato aparece en dos documentos distintos, pide la comparación y la fecha de cada uno: así detectas una versión vencida antes de usarla en una decisión.</p>
+    <p>Comparar periodos es una de las consultas más útiles: «¿qué cambió entre el primer y el segundo trimestre en margen y volumen?» obliga al cuaderno a citar dos documentos y a mostrar la diferencia. Si los documentos tienen fechas distintas, pide explícitamente la comparación de versiones.</p>
+  </div>
+  <div class="teoria-card warm reveal" data-d="2">
+    <span class="num">2.1.9 – 2.1.10</span>
+    <h4>Consultas con restricciones y preguntas de diagnóstico</h4>
+    <p>Las restricciones mejoran la precisión: «solo fuentes verdes», «solo documentos de 2026», «solo el contrato del cliente A». El cuaderno aprende a descartar lo que no cumple. Si la respuesta no respeta la restricción, repítela indicando el criterio al inicio de la pregunta y revisa la selección de fuentes.</p>
+    <p>Antes de pedir una solución, pregunta qué dice la fuente sobre el problema: «¿qué causas de retraso menciona el reporte?». El diagnóstico con citas evita proponer remedios sobre supuestos. Después pide la acción: «¿qué medida recomienda el documento para ese tipo de retraso?». Separar diagnóstico y recomendación mejora la calidad de ambas respuestas.</p>
+  </div>
+</div>
+<div class="ejemplo reveal">
+  <div class="ico">📦</div>
+  <div>
+    <span class="k">Ejemplo resuelto</span>
+    <h4>La pregunta que cambió el resultado</h4>
+    <p>Un encargado de almacén pregunta: <strong>«¿cuánto hay de inventario?»</strong>. El cuaderno responde con un total general que no le sirve para decidir qué pedir.</p>
+    <p>Reformula: <strong>«Según el inventario del 30 de noviembre, ¿qué productos tienen menos de diez piezas y cuál fue su venta promedio en los últimos tres meses?»</strong>. La respuesta le indica qué resurtir y con qué prioridad, con citas a la hoja de inventario y a la de ventas.</p>
+    <span class="aprende">💡 Qué enseña: el cambio no fue de herramienta sino de pregunta. Al indicar fecha, fuente y criterio, la respuesta se volvió una decisión. Ese es el aprendizaje central de la unidad: preguntar es diseñar.</span>
+  </div>
+</div>
+<div class="mini-caso reveal">
+  <span class="k">Caso breve</span>
+  <h4>El despacho con 60 contratos</h4>
+  <p><b>Situación:</b> un despacho tiene 60 contratos en un cuaderno y recibe una duda de un cliente. Si pregunta a toda la base, el modelo podría mezclar condiciones de otros contratos.</p>
+  <p><b>Cómo se resuelve:</b> selecciona solo los tres documentos de ese cliente y pregunta: «según el contrato firmado en marzo, ¿qué penalización aplica por cancelación con menos de 48 horas?».</p>
+  <div class="res">Resultado: la respuesta cita la cláusula exacta. Antes de enviar una pregunta, revisa qué fuentes están seleccionadas: la mitad de las respuestas decepcionantes se explican por una selección equivocada.</div>
+</div>
+
+  </div>
+</section>
+
+<!-- ===================== TEMA 2.2 ===================== -->
+<section id="tema2" class="section-alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Tema 2.2</span>
+      <h2>Configuración del chat y aprendizaje: <span class="grad-text">enséñale a responder a tu manera</span></h2>
+      <p>No es lo mismo pedir un dictamen breve para una junta que una explicación paso a paso para aprender un tema. Configurar el rol, la guía de aprendizaje, las instrucciones personalizadas y la longitud evita repetir lo mismo en cada mensaje.</p>
+    </div>
+
+    <div class="split wide-left" id="configChat">
+      <div class="card reveal">
+        <div class="h-row">
+          <div class="icon-badge">🎛️</div>
+          <h3 class="h">Configurador del chat</h3>
+        </div>
+        <p class="muted" style="font-size:13px">Arma tu configuración, prueba las recetas y observa cómo cambia el enfoque de la respuesta. Los cambios no alteran los hechos: solo la forma de presentarlos.</p>
+
+        <div class="opt-row">
+          <span class="opt-label">Rol</span>
+          <button class="opt-btn active" type="button" data-rol="analista">📊 Analista</button>
+          <button class="opt-btn" type="button" data-rol="comercial">🤝 Asesor comercial</button>
+          <button class="opt-btn" type="button" data-rol="docente">🎓 Docente</button>
+        </div>
+        <div class="opt-row">
+          <span class="opt-label">Longitud</span>
+          <button class="opt-btn active" type="button" data-long="breve">Breve</button>
+          <button class="opt-btn" type="button" data-long="amplia">Amplia</button>
+        </div>
+        <div class="opt-row">
+          <span class="opt-label">Guía de aprendizaje</span>
+          <button class="opt-btn" id="guiaToggle" type="button" aria-pressed="false">Explicar paso a paso: No</button>
+        </div>
+
+        <div class="instr-list">
+          <label class="instr-item on"><input type="checkbox" data-instr="cita" checked><span>Cita siempre la fuente y la fecha</span></label>
+          <label class="instr-item on"><input type="checkbox" data-instr="fuentes" checked><span>Si el dato no está en las fuentes, dilo</span></label>
+          <label class="instr-item"><input type="checkbox" data-instr="formato"><span>Responde en español y conserva los términos técnicos</span></label>
+          <label class="instr-item"><input type="checkbox" data-instr="equipo"><span>No incluyas datos personales</span></label>
+        </div>
+
+        <div class="preset-row">
+          <button class="preset-btn" type="button" data-preset="junta">🍽️ Receta: junta de consejo</button>
+          <button class="preset-btn" type="button" data-preset="capacita">🧑‍🏫 Receta: capacitar al equipo</button>
+          <button class="preset-btn" type="button" data-preset="riesgo">🧭 Receta: análisis de riesgos</button>
+        </div>
+        <div class="kbd-tip">💡 Escribe tus instrucciones personalizadas en una nota y reutilízalas en otros cuadernos. Cuando varias personas usan el mismo cuaderno, acuérdenlas en una nota compartida y revísenlas al inicio de cada proyecto.</div>
+      </div>
+
+      <div class="card reveal" data-d="1">
+        <span class="kicker">Vista previa</span>
+        <h3 class="h" style="margin:12px 0 4px">Configuración activa</h3>
+        <div class="cfg-chips" id="cfgResumen" role="status" aria-live="polite"><span class="cfg-chip pink">🎭 Rol: Analista</span><span class="cfg-chip">📏 Longitud: Breve</span><span class="cfg-chip gray">🧭 Guía de aprendizaje: desactivada</span><span class="cfg-chip vino">📜 Instrucciones activas: 2 de 4</span></div>
+        <div class="chat-demo cfg-demo">
+          <div class="typing-note">Respuesta simulada del cuaderno</div>
+          <div class="msg bot good" id="cfgDemo">Según la Lista de precios 2026, el precio de mayoreo del producto A es <strong>$148.00 MXN por pieza</strong> a partir de 12 piezas.<button class="cite-btn" type="button" data-cita="1" aria-label="Abrir cita 1">1</button><div class="tag good">Regla activa: cita siempre la fuente y la fecha · toca los números</div><div class="kbd-tip" style="margin-top:8px">Si el dato no está en tus fuentes, el cuaderno te lo dice.</div></div>
+        </div>
+        <p class="muted" style="font-size:12px;margin-top:12px">Pregunta de ejemplo: «¿Cuál es el precio de mayoreo del producto A según la lista 2026?». Observa cómo el rol cambia el enfoque, la guía añade pasos y la longitud ajusta el detalle.</p>
+      </div>
+    </div>
+
+    <div class="split mt22">
+      <div class="img-slot media-14 reveal">
+        <img src="../img/config_chat_unidad2.png" alt="Panel de configuración del chat con roles, controles y una respuesta con citas" onload="this.closest('.img-slot').classList.add('has-img')" onerror="this.remove()">
+        <div class="fallback" aria-hidden="true">
+          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración de un panel de configuración del chat con roles, controles y una respuesta con citas">
+            <defs>
+              <linearGradient id="c2bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3d5a96"/><stop offset=".55" stop-color="#d05a7e"/><stop offset="1" stop-color="#e8755c"/>
+              </linearGradient>
+              <linearGradient id="c2grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3d5a96"/><stop offset=".55" stop-color="#d05a7e"/><stop offset="1" stop-color="#e8755c"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="400" fill="url(#c2bg)"/>
+            <circle cx="580" cy="46" r="120" fill="#ffffff" opacity=".10"/>
+            <circle cx="40" cy="380" r="130" fill="#ffffff" opacity=".08"/>
+            <circle cx="606" cy="360" r="64" fill="#ffffff" opacity=".12"/>
+            <rect x="44" y="48" width="332" height="304" rx="22" fill="#ffffff" opacity=".96"/>
+            <rect x="68" y="72" width="118" height="12" rx="6" fill="#3d5a96" opacity=".8"/>
+            <rect x="68" y="92" width="70" height="7" rx="3.5" fill="#3d5a96" opacity=".32"/>
+            <!-- Roles -->
+            <rect x="68" y="116" width="284" height="42" rx="11" fill="#eef3fb"/>
+            <circle cx="92" cy="137" r="12" fill="#3d5a96"/>
+            <rect x="114" y="128" width="130" height="7" rx="3.5" fill="#3d5a96" opacity=".55"/>
+            <rect x="114" y="141" width="84" height="6" rx="3" fill="#3d5a96" opacity=".3"/>
+            <rect x="312" y="128" width="26" height="16" rx="8" fill="#3d5a96"/>
+            <circle cx="330" cy="136" r="5" fill="#ffffff"/>
+            <rect x="68" y="166" width="284" height="42" rx="11" fill="#fdf2f5"/>
+            <circle cx="92" cy="187" r="12" fill="#d05a7e"/>
+            <rect x="114" y="178" width="150" height="7" rx="3.5" fill="#3d5a96" opacity=".55"/>
+            <rect x="114" y="191" width="96" height="6" rx="3" fill="#3d5a96" opacity=".3"/>
+            <rect x="312" y="178" width="26" height="16" rx="8" fill="#e9eef7"/>
+            <circle cx="320" cy="186" r="5" fill="#d05a7e"/>
+            <rect x="68" y="216" width="284" height="42" rx="11" fill="#fff3ee"/>
+            <circle cx="92" cy="237" r="12" fill="#e8755c"/>
+            <rect x="114" y="228" width="118" height="7" rx="3.5" fill="#3d5a96" opacity=".55"/>
+            <rect x="114" y="241" width="72" height="6" rx="3" fill="#3d5a96" opacity=".3"/>
+            <rect x="312" y="228" width="26" height="16" rx="8" fill="#e9eef7"/>
+            <circle cx="320" cy="236" r="5" fill="#e8755c"/>
+            <!-- Sliders -->
+            <rect x="68" y="276" width="130" height="6" rx="3" fill="#e9eef7"/>
+            <rect x="68" y="276" width="84" height="6" rx="3" fill="url(#c2grad)"/>
+            <circle cx="152" cy="279" r="8" fill="#ffffff" stroke="#d05a7e" stroke-width="3"/>
+            <rect x="222" y="276" width="130" height="6" rx="3" fill="#e9eef7"/>
+            <rect x="222" y="276" width="44" height="6" rx="3" fill="url(#c2grad)"/>
+            <circle cx="266" cy="279" r="8" fill="#ffffff" stroke="#3d5a96" stroke-width="3"/>
+            <rect x="68" y="304" width="96" height="24" rx="10" fill="#fdf0f4"/>
+            <rect x="80" y="313" width="72" height="6" rx="3" fill="#d05a7e" opacity=".65"/>
+            <rect x="176" y="304" width="96" height="24" rx="10" fill="#eff3fb"/>
+            <rect x="188" y="313" width="72" height="6" rx="3" fill="#3d5a96" opacity=".55"/>
+            <!-- Respuesta -->
+            <rect x="398" y="82" width="196" height="150" rx="18" fill="#ffffff" opacity=".96"/>
+            <rect x="414" y="98" width="66" height="18" rx="9" fill="#3d5a96"/>
+            <rect x="456" y="116" width="126" height="7" rx="3.5" fill="#3d5a96" opacity=".5"/>
+            <rect x="414" y="138" width="164" height="44" rx="11" fill="#eff8f3" stroke="#bfe6d1"/>
+            <rect x="426" y="150" width="118" height="7" rx="3.5" fill="#1d6a47" opacity=".55"/>
+            <rect x="426" y="163" width="84" height="6" rx="3" fill="#1d6a47" opacity=".35"/>
+            <rect x="414" y="192" width="34" height="12" rx="6" fill="#fdf0f4" stroke="#d05a7e"/>
+            <rect x="454" y="192" width="34" height="12" rx="6" fill="#fff3ee" stroke="#e8755c"/>
+            <rect x="498" y="194" width="78" height="8" rx="4" fill="#3d5a96" opacity=".22"/>
+            <!-- Engrane -->
+            <circle cx="566" cy="70" r="30" fill="#ffffff" opacity=".18"/>
+            <circle cx="566" cy="70" r="13" fill="none" stroke="#ffffff" stroke-width="6"/>
+            <g fill="#ffffff">
+              <rect x="563" y="34" width="6" height="10" rx="3"/><rect x="563" y="96" width="6" height="10" rx="3"/>
+              <rect x="530" y="67" width="10" height="6" rx="3"/><rect x="592" y="67" width="10" height="6" rx="3"/>
+              <rect x="541" y="45" width="7" height="9" rx="3" transform="rotate(-45 544 49)"/><rect x="584" y="86" width="7" height="9" rx="3" transform="rotate(-45 587 90)"/>
+              <rect x="584" y="45" width="7" height="9" rx="3" transform="rotate(45 587 49)"/><rect x="541" y="86" width="7" height="9" rx="3" transform="rotate(45 544 90)"/>
+            </g>
+            <g fill="#ffffff" opacity=".92">
+              <path d="M614 148l4 10l10 4l-10 4l-4 10l-4-10l-10-4l10-4z"/>
+              <path d="M34 96l3 8l8 3l-8 3l-3 8l-3-8l-8-3l8-3z" opacity=".75"/>
+            </g>
+          </svg>
+        </div>
+        <span class="cap sin-img">Rol, guía, instrucciones y longitud: cuatro ajustes, muchas respuestas</span>
+        <span class="cap con-img">Configura una vez y evita repetir instrucciones</span>
+      </div>
+
+      <div class="card reveal" data-d="1">
+        <div class="h-row">
+          <div class="icon-badge">🍽️</div>
+          <h3 class="h">Recetas de configuración</h3>
+        </div>
+        <ul class="small-list" style="padding-left:20px">
+          <li><strong>Junta de consejo:</strong> rol analista, respuesta breve e instrucción de citar cifras. La respuesta llega en cinco puntos con tres citas.</li>
+          <li><strong>Capacitar a una persona nueva:</strong> guía de aprendizaje + rol docente. Recibe un recorrido paso a paso con ejemplos del propio cuaderno.</li>
+          <li><strong>Análisis de riesgos:</strong> rol crítico, respuestas con evidencia e instrucción «indica qué información no está en las fuentes». El resultado es un mapa de vacíos.</li>
+          <li><strong>Informes y presentaciones:</strong> pide el formato desde el inicio («introducción, tres hallazgos y una recomendación, citando cada cifra»); para diapositivas, una idea por diapositiva y la conclusión primero.</li>
+          <li><strong>Lenguaje claro:</strong> cuando el mensaje se comparte con clientes o personal operativo, pide frases cortas, sin tecnicismos y con ejemplos del negocio.</li>
+        </ul>
+        <div class="alert blue" style="margin-top:16px">
+          <div><strong>¿Cuándo cambiar la configuración?</strong> Cuando cambia la tarea, no en cada pregunta. Si las respuestas se vuelven repetitivas o demasiado largas, revisa la longitud y el rol antes de culpar a las fuentes: muchas veces el problema es una instrucción que ya no aplica. La guía de aprendizaje estorba en trabajo operativo; para decidir rápido, desactívala y pide la respuesta directa con su cita.</div>
+        </div>
+      </div>
+    </div>
+
+<div class="subhead reveal">
+  <span class="kicker">Teoría esencial · Tema 2.2</span>
+  <h3>Configurar el chat: rol, guía, instrucciones y longitud</h3>
+</div>
+<p class="sublead reveal">El chat se puede ajustar. No es lo mismo pedir un dictamen breve para una junta que una explicación paso a paso para aprender un tema. Configurar el comportamiento evita repetir instrucciones en cada mensaje. Los ajustes principales son el rol o estilo, la guía de aprendizaje, las instrucciones personalizadas y la longitud de las respuestas; se combinan según la tarea.</p>
+<div class="teoria-grid">
+  <div class="teoria-card reveal">
+    <span class="num">2.2.1 – 2.2.2</span>
+    <h4>Rol y estilo; guía de aprendizaje</h4>
+    <p>Asignar un <strong>rol</strong> cambia el enfoque: como analista financiero prioriza cifras y riesgos; como asesor comercial, argumentos y objeciones; como docente, claridad y ejemplos. El rol no cambia los hechos, cambia la forma de presentarlos. Úsalo para que la respuesta llegue en el formato que necesitas, no para sustituir la verificación.</p>
+    <p>El modo <strong>guía de aprendizaje</strong> explica paso a paso y hace preguntas en lugar de entregar la solución completa. Es útil cuando el objetivo es comprender un tema nuevo o capacitar a alguien. En trabajo operativo suele estorbar: para una decisión rápida conviene desactivarlo y pedir la respuesta directa con su cita.</p>
+  </div>
+  <div class="teoria-card alt reveal" data-d="1">
+    <span class="num">2.2.3 – 2.2.4</span>
+    <h4>Instrucciones personalizadas; longitud y formato de respuesta</h4>
+    <p>Las <strong>instrucciones personalizadas</strong> son reglas permanentes del cuaderno: «cita siempre la fuente y la fecha», «no inventes cifras», «responde en español y conserva los términos técnicos en su idioma original», «si la información no está en las fuentes, dilo». Bien escritas ahorran tiempo y reducen errores; conviene revisarlas cuando cambia el proyecto o el equipo.</p>
+    <p>La <strong>longitud</strong> se ajusta en la configuración del chat: para juntas, respuestas breves con tres puntos; para informes, respuestas amplias con detalle y citas. También se puede pedir <strong>formato</strong>: tabla, lista numerada, párrafo ejecutivo o guion para presentar. Pedir el formato ahorra edición posterior.</p>
+  </div>
+  <div class="teoria-card reveal">
+    <span class="num">2.2.5 – 2.2.6</span>
+    <h4>Instrucciones para todo el equipo y cuándo cambiar la configuración</h4>
+    <p>Cuando varias personas usan el mismo cuaderno, las instrucciones personalizadas deben ser <strong>acordadas, no improvisadas</strong>. Sirven para fijar reglas como «cita siempre la fuente y la fecha», «responde en español» o «no incluyas datos personales». Redáctenlas en una nota compartida y revísenlas al inicio de cada proyecto; si una regla cambia, se actualiza en el cuaderno y se avisa al equipo.</p>
+    <p>La configuración se ajusta <strong>cuando cambia la tarea</strong>, no en cada pregunta. Para una junta se elige respuesta breve; para un informe, amplia; para capacitar, guía de aprendizaje. Si las respuestas se vuelven repetitivas o demasiado largas, revisa la longitud y el rol antes de culpar a las fuentes: muchas veces el problema es una instrucción que ya no aplica.</p>
+  </div>
+  <div class="teoria-card pink reveal" data-d="1">
+    <span class="num">2.2.7 – 2.2.8</span>
+    <h4>Informes, presentaciones y análisis de riesgos</h4>
+    <p>Cuando el resultado se convertirá en un informe, instruye el formato desde el inicio: «responde con introducción, tres hallazgos y una recomendación, citando cada cifra». Para presentaciones, pide una idea por diapositiva y la conclusión primero; ese ajuste ahorra dos o tres rondas de edición.</p>
+    <p>Para revisar riesgos conviene un <strong>rol crítico</strong>, respuestas con evidencia y una instrucción que obligue a señalar lo que falta: «indica qué información no está en las fuentes». El resultado no es una lista de alarmas, sino un <strong>mapa de vacíos</strong> que orienta la siguiente búsqueda de fuentes.</p>
+  </div>
+  <div class="teoria-card warm reveal" data-d="2">
+    <span class="num">2.2.9 – 2.2.10</span>
+    <h4>Lenguaje claro y comparación de escenarios</h4>
+    <p>Cuando la respuesta se comparte con clientes o personal operativo, conviene pedir <strong>lenguaje sencillo</strong>: frases cortas, sin tecnicismos y con ejemplos del propio negocio. El contenido no cambia, cambia la forma; esa instrucción ahorra una reescritura completa del mensaje.</p>
+    <p>Comparar escenarios requiere <strong>criterios fijos</strong>: «compara los tres escenarios con el mismo costo, plazo y riesgo, y muestra una tabla». Si los criterios cambian entre escenarios, la comparación no sirve. La instrucción debe fijarlos antes de la respuesta.</p>
+  </div>
+</div>
+<div class="ejemplo reveal">
+  <div class="ico">🎭</div>
+  <div>
+    <span class="k">Ejemplo resuelto</span>
+    <h4>Dos configuraciones, dos resultados</h4>
+    <p>Para preparar una <strong>reunión de consejo</strong>, se configura rol de analista, respuestas breves e instrucción de citar cifras. La respuesta llega en cinco puntos con tres citas.</p>
+    <p>Para <strong>capacitar a una persona nueva</strong>, se activa la guía de aprendizaje y se pide un recorrido paso a paso con ejemplos del propio cuaderno.</p>
+    <span class="aprende">💡 Qué enseña: el rol cambia el enfoque, no los hechos; la guía de aprendizaje sirve para comprender, no para operar; las instrucciones permanentes reducen errores repetidos. Escribe tus instrucciones personalizadas en una nota y reutilízalas en otros cuadernos: ahorran media hora de ajustes cada semana.</span>
+  </div>
+</div>
+<div class="mini-caso reveal">
+  <span class="k">Caso breve</span>
+  <h4>La instrucción que ya no aplicaba</h4>
+  <p><b>Situación:</b> un equipo nota que las respuestas del chat se volvieron repetitivas y demasiado largas, y piensa que las fuentes están mal.</p>
+  <p><b>Cómo se resuelve:</b> antes de tocar las fuentes, revisan la configuración: la guía de aprendizaje seguía activada y la respuesta estaba en longitud amplia, con una instrucción de un proyecto anterior. La desactivan, ajustan la longitud a breve y actualizan las instrucciones en la nota compartida del equipo.</p>
+  <div class="res">Resultado: las respuestas vuelven a ser directas y con cita; la configuración se ajusta cuando cambia la tarea, no en cada pregunta.</div>
+</div>
+
+  </div>
+</section>
+
+<!-- ===================== TEMA 2.3 ===================== -->
+<section id="tema3">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Tema 2.3</span>
+      <h2>Chat agéntico e investigación dinámica: <span class="grad-text">el cuaderno deja de solo responder y empieza a actuar</span></h2>
+      <p>El modo agente permite delegar tareas de varios pasos: buscar en la web, ejecutar código, crear archivos, gráficos e imágenes descargables. Esa capacidad exige supervisión: se revisan el plan, las fuentes que usa y el resultado antes de aceptarlo.</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="info-card reveal">
+        <span class="tag">Buscar en la web</span>
+        <b>🔎 Fuentes nuevas</b>
+        <p>Propone fuentes según el contexto. Se revisan y se importan solo las que aportan, igual que en la investigación de la Unidad 1.</p>
+        <span class="check">👁 Supervisar: confiabilidad y pertinencia.</span>
+      </div>
+      <div class="info-card reveal" data-d="1">
+        <span class="tag">Ejecutar código</span>
+        <b>🧮 Cálculos y gráficos</b>
+        <p>Suma columnas, obtiene promedios, agrupa por categoría y genera gráficos sobre tus hojas de datos (según el plan).</p>
+        <span class="check">👁 Verifica al menos 5 resultados contra la hoja original.</span>
+      </div>
+      <div class="info-card reveal" data-d="2">
+        <span class="tag">Crear archivos</span>
+        <b>📄 PDF, Word, CSV, JSON, PNG o SVG</b>
+        <p>Entrega documentos, datos estructurados, gráficos o versiones nuevas de un artefacto.</p>
+        <span class="check">👁 Indica nombre, formato y contenido esperado; ábrelo y compáralo con la fuente.</span>
+      </div>
+      <div class="info-card reveal" data-d="3">
+        <span class="tag">Comparar documentos</span>
+        <b>⚖️ Coincidencias y diferencias</b>
+        <p>Contrasta versiones de una norma, cotizaciones de proveedores o reportes de distintas áreas con datos distintos.</p>
+        <span class="check">👁 La salida debe incluir citas de ambos documentos.</span>
+      </div>
+    </div>
+
+    <div class="split mt22">
+      <div class="card reveal">
+        <div class="h-row">
+          <div class="icon-badge">🕹️</div>
+          <h3 class="h">Supervisa al agente en 3 momentos</h3>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Momentos de supervisión del agente">
+          <button class="tab active" type="button" role="tab" aria-selected="true" data-group="agente" data-target="#sup-antes">1 · Antes</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-group="agente" data-target="#sup-durante">2 · Durante</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-group="agente" data-target="#sup-despues">3 · Después</button>
+        </div>
+
+        <div class="tab-panel active" id="sup-antes" data-group="agente" role="tabpanel">
+          <div class="superv-step">
+            <div class="superv-num">1</div>
+            <div><b>Revisa el plan y acota el alcance</b><p>Pide que explique qué hará y con qué fuentes. Empieza con tareas pequeñas y verificables. Con un cuaderno vacío puedes pedir un plan de investigación (qué preguntar, qué fuentes buscar y en qué orden); el agente propone y tú decides qué ejecutar. Guarda el plan como nota y marca lo que se cumple.</p></div>
+          </div>
+          <div class="superv-step">
+            <div class="superv-num">2</div>
+            <div><b>Corrige antes de lanzar</b><p>Si el plan incluye acciones que afectan archivos o comparten información, detente y consúltalo. El agente puede mostrar sus pasos de razonamiento: úsalos para auditar el resultado y para aprender cómo aborda un problema.</p></div>
+          </div>
+          <div class="alert blue" style="margin-top:14px"><div><strong>Ninguna acción irreversible sin revisión humana.</strong> El agente no debe usarse para modificar archivos importantes sin respaldo ni para enviar información fuera de la organización.</div></div>
+        </div>
+
+        <div class="tab-panel" id="sup-durante" data-group="agente" role="tabpanel">
+          <div class="superv-step">
+            <div class="superv-num">2</div>
+            <div><b>Observa qué fuentes usa y detenlo si se desvía</b><p>El flujo agéntico puede incorporar fuentes sobre la marcha: revisa las que propone e importa solo las que aportan. Registra qué se agregó y por qué para no perder el control del cuaderno.</p></div>
+          </div>
+          <div class="superv-step">
+            <div class="superv-num">✦</div>
+            <div><b>Vigila el tiempo y el consumo</b><p>Las funciones agénticas son experimentales: pueden cometer errores, consumir más límite de uso y tardar varios minutos. El saldo se mide por cómputo, se renueva cada 5 horas y tiene un tope semanal.</p></div>
+          </div>
+          <div class="superv-step">
+            <div class="superv-num">🔒</div>
+            <div><b>Protege los datos sensibles</b><p>El agente no debe trabajar con datos personales sin anonimizar ni con credenciales. Tampoco conviene permitir que comparta archivos automáticamente: toda salida se revisa antes de enviarse.</p></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="sup-despues" data-group="agente" role="tabpanel">
+          <div class="superv-step">
+            <div class="superv-num">3</div>
+            <div><b>Verifica el resultado y las citas</b><p>Abre los archivos de salida y compáralos con la fuente. Un archivo bien nombrado pero con datos mal calculados es más peligroso que no tener archivo. En comparaciones, exige las citas de ambos documentos.</p></div>
+          </div>
+          <div class="superv-step">
+            <div class="superv-num">🔁</div>
+            <div><b>Automatiza solo lo que ya probaste</b><p>Para tareas repetitivas (resumir diez contratos, extraer fechas de veinte facturas), define una plantilla de instrucción, pruébala con tres casos y guárdala como nota reutilizable. Así se repite igual cada vez.</p></div>
+          </div>
+          <div class="superv-step">
+            <div class="superv-num">💬</div>
+            <div><b>Pide que explique qué hizo</b><p>Si no puede justificar un paso o una fuente, ese resultado no está listo para usarse. Si el agente tarda demasiado, verifica que la tarea esté bien acotada y que el límite de uso esté disponible.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal" data-d="1">
+        <div class="h-row">
+          <div class="icon-badge">⛔</div>
+          <h3 class="h">Cuándo NO usar el agente</h3>
+        </div>
+        <div class="alert" style="margin-top:0">
+          <div><strong>No lo uses para:</strong> decisiones irreversibles, modificar archivos importantes sin respaldo, enviar información fuera de la organización o cuando no tienes tiempo de verificar el resultado. En esos casos, haz la tarea de forma manual o divídela en partes revisables.</div>
+        </div>
+        <ul class="small-list" style="padding-left:20px;margin-top:14px">
+          <li><strong>Empieza en pequeño.</strong> Tareas pequeñas y verificables; deja lo grande para cuando el método ya funcione.</li>
+          <li><strong>Encargos con archivos de salida:</strong> indica nombre, formato y contenido esperado; después abre el archivo y compáralo con la fuente.</li>
+          <li><strong>Contrastar y detectar contradicciones:</strong> pide que compare dos documentos que ofrecen datos distintos y que explique en qué coinciden y en qué no, con citas de ambos.</li>
+          <li><strong>Datos sensibles:</strong> si la tarea los requiere, se hace fuera del cuaderno y se documenta el motivo.</li>
+        </ul>
+        <div class="kbd-tip">💡 Ejemplo: pide «compara las tres cotizaciones, indica precio, tiempo de entrega y garantía, y señala cuál conviene si la prioridad es el plazo». El agente devuelve una tabla con citas; tú verificas dos datos por cotización y decides con evidencia.</div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="margin-top:26px">
+      <span class="kicker">Mini reto</span>
+      <h3 class="h" style="margin:12px 0 6px">¿Agente sí o no?</h3>
+      <p class="muted" style="font-size:13px">Lee cada encargo y decide si conviene delegarlo al modo agente o hacerlo de forma manual y supervisada:</p>
+      <div class="semaforo-juego">
+        <div class="juego-item" data-esperado="delegar"
+             data-ok="✓ Sí. Es una tarea de varios pasos, verificable y con citas de las tres cotizaciones: un buen encargo para el agente bajo supervisión."
+             data-bad="✗ Revisa: el agente puede comparar las tres cotizaciones e incluir citas de cada documento; después tú verificas y decides.">
+          <p><b>Caso 1</b>Comparar tres cotizaciones de refacciones e indicar cuál conviene si la prioridad es el plazo de entrega.</p>
+          <div class="juego-btns">
+            <button class="juego-opt" type="button" data-eleccion="delegar">🤖 Delegar al agente</button>
+            <button class="juego-opt" type="button" data-eleccion="manual">✋ Hacerlo manual</button>
+          </div>
+          <div class="juego-feedback" role="status"></div>
+        </div>
+        <div class="juego-item" data-esperado="manual"
+             data-ok="✓ Manual. Es una acción irreversible y un envío automático: requiere revisión humana. El agente no debe compartir archivos por su cuenta."
+             data-bad="✗ Cuidado: modificar un contrato firmado y enviarlo automáticamente es una acción irreversible. Hazlo fuera del agente y con revisión.">
+          <p><b>Caso 2</b>Modificar el contrato firmado de un cliente y enviarlo automáticamente por correo a todo el equipo.</p>
+          <div class="juego-btns">
+            <button class="juego-opt" type="button" data-eleccion="delegar">🤖 Delegar al agente</button>
+            <button class="juego-opt" type="button" data-eleccion="manual">✋ Hacerlo manual</button>
+          </div>
+          <div class="juego-feedback" role="status"></div>
+        </div>
+        <div class="juego-item" data-esperado="delegar"
+             data-ok="✓ Sí. Es una tarea repetitiva con plantilla fija: pruébala con tres casos, revisa los resultados y guarda la instrucción como nota reutilizable."
+             data-bad="✗ Revisa: resumir diez contratos con la misma plantilla es justo el tipo de tarea repetitiva que el agente puede automatizar; tú verificas el resultado.">
+          <p><b>Caso 3</b>Resumir diez contratos con la misma plantilla de instrucción y entregar un documento por contrato.</p>
+          <div class="juego-btns">
+            <button class="juego-opt" type="button" data-eleccion="delegar">🤖 Delegar al agente</button>
+            <button class="juego-opt" type="button" data-eleccion="manual">✋ Hacerlo manual</button>
+          </div>
+          <div class="juego-feedback" role="status"></div>
+        </div>
+      </div>
+      <div class="score-line" id="agenteScore" role="status" aria-live="polite">Aciertos: 0 de 3</div>
+      <div class="kbd-tip">💡 Recuerda: el agente ejecuta, pero la persona supervisa. El modo agente sirvió para comparar, no para decidir: la decisión queda en ti.</div>
+    </div>
+
+    <div class="alert blue reveal">
+      <div><strong>Límites y uso del agente.</strong> Las funciones agénticas son experimentales y consumen más límite de uso que una pregunta corta; el saldo se mide por cómputo, se renueva cada 5 horas y tiene un tope semanal. Planea las acciones caras para no quedarte sin saldo a mitad del trabajo. La ejecución de código está disponible según el plan.</div>
+    </div>
+
+<div class="subhead reveal">
+  <span class="kicker">Teoría esencial · Tema 2.3</span>
+  <h3>Modo agente: delegar tareas, supervisar siempre</h3>
+</div>
+<p class="sublead reveal">El modo agente permite delegar tareas de varios pasos: buscar en la web, ejecutar código, crear archivos, gráficos e imágenes descargables. El cuaderno deja de solo responder y empieza a actuar. Esa capacidad exige supervisión: un agente puede equivocarse o actuar de forma inesperada, por eso se revisan el plan, las fuentes que usa y el resultado antes de aceptarlo.</p>
+<div class="teoria-grid">
+  <div class="teoria-card reveal">
+    <span class="num">2.3.1 – 2.3.2</span>
+    <h4>Qué puede hacer el modo agente; planear desde un cuaderno vacío</h4>
+    <p>Puede buscar en la web cuando se lo pides, ejecutar código para calcular sobre tus hojas, generar documentos en PDF o Word, archivos Markdown y de texto, datos estructurados en CSV o JSON, gráficos en PNG o SVG y versiones nuevas de un artefacto. También puede mostrar sus pasos de razonamiento: esa traza es útil para auditar resultados y para aprender cómo aborda un problema.</p>
+    <p>Con un <strong>cuaderno vacío</strong> se puede pedir un plan de investigación: qué preguntar, qué fuentes buscar y en qué orden. El agente propone; la persona decide qué ejecutar. Es una forma eficiente de empezar un proyecto: guarda el plan como nota y ve marcando lo que se cumple.</p>
+  </div>
+  <div class="teoria-card alt reveal" data-d="1">
+    <span class="num">2.3.3 – 2.3.4</span>
+    <h4>Contrastar, detectar contradicciones e incorporar fuentes</h4>
+    <p>El agente puede comparar dos documentos que ofrecen datos distintos y explicar en qué coinciden y en qué no. Es útil con versiones de una norma, cotizaciones de proveedores o reportes de distintas áreas. <strong>La salida debe incluir las citas de ambos documentos</strong>: si no las incluye, la comparación no sirve para decidir.</p>
+    <p>El flujo agéntico permite que el cuaderno proponga <strong>fuentes nuevas según el contexto</strong>. Se revisan y se importan solo las que aportan, igual que en la investigación de la Unidad 1. Registra qué se agregó y por qué para no perder el control del cuaderno.</p>
+  </div>
+  <div class="teoria-card reveal">
+    <span class="num">2.3.5 – 2.3.7</span>
+    <h4>Supervisión, límites y ejecución de código sobre tus datos</h4>
+    <p>Las funciones agénticas son experimentales: pueden cometer errores, consumir más límite de uso y tardar varios minutos. Empieza con tareas pequeñas y verificables. El límite se mide por cómputo y se renueva cada cinco horas, con un tope semanal.</p>
+    <p>En los planes que lo incluyen, el cuaderno puede <strong>escribir y ejecutar código</strong> para sumar columnas, obtener promedios, agrupar por categoría y generar gráficos. La ventaja es la trazabilidad; la condición es verificar: compara al menos <strong>cinco resultados</strong> con una hoja de cálculo antes de usar las cifras en una decisión. La supervisión tiene tres momentos: <strong>antes</strong> (revisar el plan y acotar el alcance), <strong>durante</strong> (observar qué fuentes usa y detenerlo si se desvía) y <strong>después</strong> (verificar el resultado y las citas). Ninguna acción irreversible sin revisión humana.</p>
+  </div>
+  <div class="teoria-card pink reveal" data-d="1">
+    <span class="num">2.3.8 – 2.3.9</span>
+    <h4>Automatizar tareas repetitivas y encargos con archivos de salida</h4>
+    <p>El agente puede repetir una tarea con distintos archivos: resumir diez contratos, extraer fechas de veinte facturas o comparar cinco cotizaciones. La clave es definir una <strong>plantilla de instrucción</strong> y aplicarla igual cada vez. Antes de generalizar, prueba con tres casos y revisa el resultado; si funciona, guarda la instrucción como nota reutilizable.</p>
+    <p>El agente puede entregar archivos: un CSV con el comparativo, un documento con conclusiones o un gráfico en PNG. Indica <strong>nombre, formato y contenido esperado</strong>. Antes de usar el archivo, ábrelo y compáralo con la fuente: un archivo bien nombrado pero con datos mal calculados es más peligroso que no tener archivo.</p>
+  </div>
+  <div class="teoria-card warm reveal" data-d="2">
+    <span class="num">2.3.10 – 2.3.11</span>
+    <h4>Cuándo no usar el agente y datos sensibles</h4>
+    <p>El agente no debe usarse para <strong>decisiones irreversibles</strong>, para modificar archivos importantes sin respaldo ni para enviar información fuera de la organización. Tampoco conviene usarlo cuando el resultado no se puede verificar en el tiempo disponible; en esos casos, la tarea se hace de forma manual o se divide en partes revisables.</p>
+    <p>El agente no debe trabajar con <strong>datos personales sin anonimizar</strong> ni con credenciales. Si la tarea los requiere, se hace fuera del cuaderno y se documenta el motivo. Tampoco conviene permitir que comparta archivos automáticamente: toda salida se revisa antes de enviarse.</p>
+  </div>
+</div>
+<div class="ejemplo reveal">
+  <div class="ico">🧾</div>
+  <div>
+    <span class="k">Ejemplo resuelto</span>
+    <h4>Comparar tres cotizaciones de refacciones</h4>
+    <p>Un taller recibe tres cotizaciones de refacciones. Pide al agente: <strong>«compara las tres cotizaciones, indica precio, tiempo de entrega y garantía, y señala cuál conviene si la prioridad es el plazo»</strong>.</p>
+    <p>El agente devuelve una tabla con citas a cada documento. El dueño verifica dos datos por cotización y decide con evidencia.</p>
+    <span class="aprende">💡 Qué enseña: el modo agente ejecuta tareas de varios pasos, pero la decisión queda en la persona. Pide al agente que explique qué hizo y con qué fuentes: si no puede justificar un paso, ese resultado no está listo para usarse.</span>
+  </div>
+</div>
+<div class="mini-caso reveal">
+  <span class="k">Caso breve</span>
+  <h4>Plan de investigación desde un cuaderno vacío</h4>
+  <p><b>Situación:</b> un área quiere abrir un tema nuevo y todavía no tiene documentos propios.</p>
+  <p><b>Cómo se resuelve:</b> 1) pide al agente un plan de investigación sobre el tema; 2) revisa el plan y corrige lo que no corresponda; 3) permite que busque e importe dos fuentes; 4) pide una comparación entre dos documentos; 5) verifica las citas del resultado antes de aceptarlo.</p>
+  <div class="res">Resultado: el proyecto arranca con un plan revisado, fuentes pertinentes importadas con criterio y una comparación cuyas citas fueron comprobadas antes de usarla.</div>
+</div>
+
+  </div>
+</section>
+
+<!-- ===================== TEMA 2.4 ===================== -->
+<section id="tema4" class="section-alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Tema 2.4</span>
+      <h2>Interacción por voz desde el dispositivo móvil: <span class="grad-text">el cuaderno donde ocurre el trabajo</span></h2>
+      <p>En la aplicación móvil puedes consultar el cuaderno hablando. Es útil cuando las manos están ocupadas o la información se necesita en el lugar donde ocurre el trabajo. La conversación mantiene el fundamento en las fuentes, pero cambia el contexto: se escucha, no se lee.</p>
+    </div>
+
+    <div class="split wide-left">
+      <div class="card reveal">
+        <div class="h-row">
+          <div class="icon-badge">📱</div>
+          <h3 class="h">Simulador: consulta por voz</h3>
+        </div>
+        <p class="muted" style="font-size:13px">Toca el micrófono para hacer una consulta de campo y observa la transcripción, la respuesta con su cita y el consejo de uso. Puedes probar las tres consultas: cada toque avanza a la siguiente.</p>
+
+        <div class="phone-wrap" style="margin-top:16px">
+          <div class="phone" id="vozPhone">
+            <div class="phone-screen">
+              <div class="phone-top"><span class="dotp"></span> Cuaderno «Taller Torque»</div>
+              <div class="phone-body">
+                <div class="phone-bubble user" id="vozQ" hidden></div>
+                <div class="phone-bubble bot" id="vozA" hidden></div>
+                <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                <button class="mic-btn" id="vozBtn" type="button" aria-label="Presionar para hablar">🎙️</button>
+                <div class="phone-hint" id="vozHint" role="status" aria-live="polite">Toca el micrófono para iniciar una consulta de campo.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="badge-line" style="justify-content:center">
+          <span class="badge-soft" id="vozStep">Consulta 1 de 3</span>
+          <span class="badge-soft pink">🎤 Simulación</span>
+        </div>
+        <div class="kbd-tip" style="display:block">🎧 <strong>Escucha, luego verifica:</strong> revisa la transcripción y abre las citas antes de tomar una decisión. Si la consulta fue importante, guárdala como nota.</div>
+      </div>
+
+      <div class="img-slot media-14 reveal" data-d="1">
+        <img src="../img/voz_campo_unidad2.png" alt="Técnico consultando su cuaderno por voz desde el teléfono mientras revisa un equipo en el taller" onload="this.closest('.img-slot').classList.add('has-img')" onerror="this.remove()">
+        <div class="fallback" aria-hidden="true">
+          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración de una consulta por voz desde el teléfono junto a documentos verificados">
+            <defs>
+              <linearGradient id="v2bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3d5a96"/><stop offset=".55" stop-color="#d05a7e"/><stop offset="1" stop-color="#e8755c"/>
+              </linearGradient>
+              <linearGradient id="v2grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3d5a96"/><stop offset=".55" stop-color="#d05a7e"/><stop offset="1" stop-color="#e8755c"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="400" fill="url(#v2bg)"/>
+            <circle cx="580" cy="46" r="120" fill="#ffffff" opacity=".10"/>
+            <circle cx="40" cy="380" r="130" fill="#ffffff" opacity=".08"/>
+            <circle cx="606" cy="360" r="64" fill="#ffffff" opacity=".12"/>
+            <!-- Panel de documento / procedimiento -->
+            <rect x="44" y="62" width="288" height="272" rx="22" fill="#ffffff" opacity=".96"/>
+            <rect x="68" y="86" width="150" height="13" rx="6.5" fill="#3d5a96" opacity=".82"/>
+            <rect x="68" y="108" width="92" height="8" rx="4" fill="#3d5a96" opacity=".32"/>
+            <rect x="68" y="136" width="240" height="44" rx="12" fill="#eef3fb"/>
+            <circle cx="92" cy="158" r="12" fill="#2e9e6b"/>
+            <path d="M86 158l4 4l8-8" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="114" y="148" width="140" height="8" rx="4" fill="#3d5a96" opacity=".55"/>
+            <rect x="114" y="162" width="94" height="6" rx="3" fill="#3d5a96" opacity=".3"/>
+            <rect x="68" y="190" width="240" height="44" rx="12" fill="#fdf2f5"/>
+            <circle cx="92" cy="212" r="12" fill="#e8755c"/>
+            <path d="M92 205v8M92 216v1" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <rect x="114" y="202" width="120" height="8" rx="4" fill="#3d5a96" opacity=".55"/>
+            <rect x="114" y="216" width="78" height="6" rx="3" fill="#3d5a96" opacity=".3"/>
+            <rect x="68" y="244" width="240" height="44" rx="12" fill="#fff3ee"/>
+            <circle cx="92" cy="266" r="12" fill="#d05a7e"/>
+            <path d="M87 261l10 10M97 261l-10 10" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <rect x="114" y="256" width="152" height="8" rx="4" fill="#3d5a96" opacity=".55"/>
+            <rect x="114" y="270" width="100" height="6" rx="3" fill="#3d5a96" opacity=".3"/>
+            <rect x="68" y="302" width="128" height="8" rx="4" fill="#3d5a96" opacity=".22"/>
+            <!-- Ondas de voz -->
+            <path d="M352 150a66 66 0 0 1 0 100M368 136a84 84 0 0 1 0 128M384 122a102 102 0 0 1 0 156" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+            <!-- Teléfono -->
+            <rect x="430" y="48" width="148" height="304" rx="30" fill="#1e2a3d"/>
+            <rect x="440" y="58" width="128" height="284" rx="22" fill="#ffffff"/>
+            <rect x="478" y="66" width="52" height="8" rx="4" fill="#1e2a3d" opacity=".25"/>
+            <rect x="452" y="88" width="104" height="20" rx="8" fill="#eef3fb"/>
+            <rect x="462" y="95" width="64" height="6" rx="3" fill="#3d5a96" opacity=".6"/>
+            <rect x="470" y="118" width="86" height="38" rx="12" fill="#3d5a96"/>
+            <rect x="480" y="128" width="58" height="6" rx="3" fill="#ffffff" opacity=".82"/>
+            <rect x="480" y="140" width="44" height="5" rx="2.5" fill="#ffffff" opacity=".5"/>
+            <rect x="452" y="168" width="104" height="64" rx="12" fill="#f6f8fc" stroke="#e3e8f2"/>
+            <rect x="460" y="178" width="78" height="6" rx="3" fill="#3d5a96" opacity=".55"/>
+            <rect x="460" y="190" width="88" height="6" rx="3" fill="#3d5a96" opacity=".35"/>
+            <rect x="460" y="202" width="62" height="6" rx="3" fill="#3d5a96" opacity=".35"/>
+            <rect x="460" y="216" width="32" height="10" rx="5" fill="#fdf0f4" stroke="#d05a7e"/>
+            <rect x="497" y="216" width="32" height="10" rx="5" fill="#fff3ee" stroke="#e8755c"/>
+            <rect x="482" y="286" width="4" height="10" rx="2" fill="#3d5a96"/><rect x="489" y="280" width="4" height="16" rx="2" fill="#d05a7e"/><rect x="496" y="274" width="4" height="22" rx="2" fill="#e8755c"/><rect x="503" y="280" width="4" height="16" rx="2" fill="#d05a7e"/><rect x="510" y="286" width="4" height="10" rx="2" fill="#3d5a96"/>
+            <circle cx="504" cy="322" r="18" fill="url(#v2grad)"/>
+            <rect x="499" y="311" width="9" height="14" rx="4.5" fill="#ffffff"/>
+            <path d="M494 322a10 10 0 0 0 20 0M504 332v6" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Tarjeta verificada -->
+            <rect x="58" y="306" width="164" height="50" rx="14" fill="#ffffff" opacity=".97"/>
+            <circle cx="84" cy="331" r="14" fill="#2e9e6b"/>
+            <path d="M78 331l5 5l9-9" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="106" y="322" width="84" height="7" rx="3.5" fill="#3d5a96" opacity=".55"/>
+            <rect x="106" y="335" width="58" height="6" rx="3" fill="#3d5a96" opacity=".3"/>
+            <g fill="#ffffff" opacity=".92">
+              <path d="M606 86l4 10l10 4l-10 4l-4 10l-4-10l-10-4l10-4z"/>
+              <path d="M34 110l3 8l8 3l-8 3l-3 8l-3-8l-8-3l8-3z" opacity=".75"/>
+            </g>
+          </svg>
+        </div>
+        <span class="cap sin-img">Voz en campo: consulta sin soltar las herramientas</span>
+        <span class="cap con-img">La voz lleva el cuaderno al lugar del trabajo</span>
+      </div>
+    </div>
+
+    <h3 class="h mt22 reveal">Voz en el trabajo: úsala con criterio</h3>
+    <div class="grid-4">
+      <div class="voz-uso reveal">
+        <span class="tag">En campo</span>
+        <b>🔧 Consultar procedimientos y datos</b>
+        <p><span class="do">Sí:</span> pregunta por el procedimiento de un equipo mientras lo revisas.</p>
+        <p><span class="don">Cuidado:</span> revisa la cita al volver al taller.</p>
+      </div>
+      <div class="voz-uso reveal" data-d="1">
+        <span class="tag">Ante un cliente</span>
+        <b>🤝 Confirmar condiciones</b>
+        <p><span class="do">Sí:</span> confirma una garantía o una condición puntual sin dejar la conversación.</p>
+        <p><span class="don">Cuidado:</span> no leas datos confidenciales en voz alta.</p>
+      </div>
+      <div class="voz-uso reveal" data-d="2">
+        <span class="tag">En traslado</span>
+        <b>🚗 Escuchar un resumen</b>
+        <p><span class="do">Sí:</span> repasa un dato o un resumen mientras te desplazas.</p>
+        <p><span class="don">Cuidado:</span> no sustituye la lectura del documento.</p>
+      </div>
+      <div class="voz-uso reveal" data-d="3">
+        <span class="tag">En capacitación</span>
+        <b>🎓 Repasar conceptos</b>
+        <p><span class="do">Sí:</span> repasa un término o un paso antes de practicarlo.</p>
+        <p><span class="don">Cuidado:</span> verifica los términos técnicos; si no reconoce una palabra, delétréala o usa la consulta escrita.</p>
+      </div>
+    </div>
+
+    <div class="split mt22">
+      <div class="card reveal">
+        <div class="h-row">
+          <div class="icon-badge">🗒️</div>
+          <h3 class="h">Del audio a la nota de trabajo</h3>
+        </div>
+        <ol class="small-list" style="padding-left:20px">
+          <li><strong>Abre la app, elige el cuaderno</strong> y toca el botón de audio en la parte inferior del cuadro de conversación. El micrófono se puede desactivar y la sesión se cierra al terminar.</li>
+          <li><strong>Pregunta de forma concreta</strong> y escucha la respuesta. Puedes interrumpir para agregar un detalle o cambiar de tema.</li>
+          <li><strong>Revisa la transcripción</strong> y abre las citas en la computadora antes de decidir. Una respuesta escuchada se olvida y se distorsiona con facilidad.</li>
+          <li><strong>Guarda una nota</strong> con fecha, consulta, respuesta y fuente consultada. Se puede convertir en fuente para futuras consultas del cuaderno.</li>
+          <li><strong>Lleva un registro de campo</strong> y revísalo al cierre de la semana: muestra qué dudas se repiten y qué fuente falta cargar.</li>
+        </ol>
+        <div class="kbd-tip">💡 Ejemplo: la voz en el taller. Una mecánica pregunta por el procedimiento de diagnóstico del modelo 2019; escucha los pasos, los aplica y al terminar revisa la transcripción y confirma con el manual impreso antes de entregar el auto.</div>
+      </div>
+
+      <div class="card reveal" data-d="1">
+        <div class="h-row">
+          <div class="icon-badge">♿</div>
+          <h3 class="h">Accesibilidad, privacidad y cortesía</h3>
+        </div>
+        <ul class="small-list" style="padding-left:20px">
+          <li><strong>Accesibilidad:</strong> la voz facilita el acceso a personas con baja visión o dificultad para escribir, y ayuda a quien trabaja de pie o con las manos ocupadas.</li>
+          <li><strong>Privacidad:</strong> no leas datos de clientes en voz alta ni consultes temas confidenciales frente a terceros. Si la sesión se graba o se comparte, avisa a las personas presentes.</li>
+          <li><strong>Cortesía y equipo:</strong> acuerden dónde se usa la voz (almacén, obra, visita, traslado). Saber el contexto evita consultas inoportunas frente a clientes.</li>
+        </ul>
+        <div class="alert blue" style="margin-top:16px">
+          <div><strong>Límites del teléfono.</strong> Algunas funciones no están completas en el móvil, sobre todo las de investigación y edición; la pantalla pequeña no ayuda con tablas extensas. El consumo de datos y batería es mayor: para sesiones largas, usa la computadora. La consulta por voz requiere conexión.</div>
+        </div>
+      </div>
+    </div>
+
+<div class="subhead reveal">
+  <span class="kicker">Teoría esencial · Tema 2.4</span>
+  <h3>La voz: el cuaderno donde ocurre el trabajo</h3>
+</div>
+<p class="sublead reveal">En la aplicación móvil, el cuaderno se puede consultar hablando. Es útil cuando las manos están ocupadas o cuando la información se necesita en el lugar donde ocurre el trabajo. La conversación de voz mantiene el fundamento en las fuentes, pero cambia el contexto: se escucha, no se lee. Por eso conviene preparar las preguntas y revisar después la transcripción.</p>
+<div class="teoria-grid">
+  <div class="teoria-card reveal">
+    <span class="num">2.4.1 – 2.4.2</span>
+    <h4>Cómo iniciar la conversación; usos en el trabajo de campo</h4>
+    <p>Se abre la aplicación, se elige el cuaderno y se toca el <strong>botón de audio</strong> en la parte inferior del cuadro de conversación. El micrófono se puede desactivar y la sesión se cierra cuando termina la consulta. La conversación es natural: se puede interrumpir para agregar un detalle o cambiar de tema; cada respuesta sigue apoyándose en las fuentes del cuaderno.</p>
+    <p>En campo, un técnico puede preguntar por el procedimiento de un equipo mientras lo revisa; un vendedor, consultar condiciones de garantía frente al cliente; una enfermera, repasar un protocolo antes de aplicarlo. En todos los casos, la voz ahorra pasos: no hay que abrir documentos ni buscar en carpetas.</p>
+  </div>
+  <div class="teoria-card alt reveal" data-d="1">
+    <span class="num">2.4.3 – 2.4.4</span>
+    <h4>Límites del teléfono y verificación posterior</h4>
+    <p>Algunas funciones no están completas en el móvil, sobre todo las de investigación y edición. La pantalla pequeña tampoco ayuda a revisar tablas extensas. El consumo de datos y de batería es mayor; para sesiones largas conviene usar la computadora.</p>
+    <p>Una respuesta escuchada se olvida con facilidad y se distorsiona. Conviene <strong>revisar la transcripción y abrir las citas en la computadora</strong> antes de tomar una decisión. Si la consulta era importante, guarda la respuesta como nota: queda con sus citas y se puede consultar después.</p>
+  </div>
+  <div class="teoria-card reveal">
+    <span class="num">2.4.5 – 2.4.6</span>
+    <h4>Voz en el trabajo de campo; accesibilidad, privacidad y cortesía</h4>
+    <p>La voz es útil cuando las manos están ocupadas o el tiempo es corto: revisar un procedimiento en una instalación, confirmar una garantía frente al cliente o repasar un protocolo antes de aplicarlo. Para que funcione, las preguntas deben ser <strong>concretas</strong> y el cuaderno debe tener la fuente correcta. Una pregunta abierta en voz alta produce una respuesta larga que no se puede aprovechar en ese contexto.</p>
+    <p>La conversación de voz mejora el acceso para personas con dificultades de lectura o de movilidad. También obliga a cuidar el entorno: <strong>no se leen datos de clientes en voz alta</strong> ni se consultan temas confidenciales frente a terceros. Si la sesión se graba o se comparte, se avisa a las personas presentes. La comodidad de la voz no elimina las obligaciones de privacidad.</p>
+  </div>
+  <div class="teoria-card pink reveal" data-d="1">
+    <span class="num">2.4.7 – 2.4.8</span>
+    <h4>Del audio a la nota de trabajo; voz en reuniones y visitas</h4>
+    <p>Una consulta por voz termina cuando se convierte en una <strong>nota útil</strong>. Después de escuchar la respuesta, guarda un resumen con la fecha y la fuente consultada. Ese hábito evita repetir la misma pregunta y deja evidencia para el equipo; la nota se puede convertir en fuente para futuras consultas del cuaderno.</p>
+    <p>En una visita, la voz permite consultar sin interrumpir la conversación. Se usa para confirmar un dato puntual, no para leer un documento completo. Al terminar, se guarda una nota con lo consultado y la fuente: esa nota se convierte en el registro de la visita.</p>
+  </div>
+  <div class="teoria-card warm reveal" data-d="2">
+    <span class="num">2.4.9 – 2.4.10</span>
+    <h4>Registro de consultas de campo; voz, accesibilidad y equipo</h4>
+    <p>Un registro simple —<strong>fecha, consulta, respuesta y fuente</strong>— convierte las consultas de voz en conocimiento del equipo. Se guarda como nota y se revisa al cierre de la semana. Con el tiempo, ese registro muestra qué dudas se repiten y qué fuente falta cargar: es información valiosa para mejorar el cuaderno.</p>
+    <p>La voz facilita el acceso a personas con baja visión o dificultad para escribir, y ayuda a quien trabaja de pie o con las manos ocupadas. En equipo conviene <strong>acordar dónde se usa</strong>: almacén, obra, visita o traslado. Saber el contexto evita consultas inoportunas frente a clientes.</p>
+  </div>
+</div>
+<div class="ejemplo reveal">
+  <div class="ico">🔧</div>
+  <div>
+    <span class="k">Ejemplo resuelto</span>
+    <h4>La voz en el taller</h4>
+    <p>Una mecánica recibe un auto con una falla eléctrica. Desde el teléfono pregunta al cuaderno: <strong>«¿cuál es el procedimiento de diagnóstico para el modelo 2019 según el manual del fabricante?»</strong>.</p>
+    <p>Escucha los pasos y los aplica. Al terminar, revisa la transcripción y confirma con el manual impreso antes de entregar el auto.</p>
+    <span class="aprende">💡 Qué enseña: la voz lleva el cuaderno al lugar del trabajo, se usa para consultas concretas y toda consulta importante se verifica después. Prepara tres preguntas antes de activar la voz: la conversación hablada se dispersa y el tiempo frente al cliente es corto.</span>
+  </div>
+</div>
+<div class="mini-caso reveal">
+  <span class="k">Caso breve</span>
+  <h4>Tres consultas por voz y su comparación con el texto</h4>
+  <p><b>Situación:</b> un equipo quiere saber si la voz realmente ahorra tiempo en el área de servicio.</p>
+  <p><b>Cómo se resuelve:</b> eligen tres preguntas breves de su trabajo; las consultan por voz desde el teléfono; anotan la respuesta escuchada; repiten cada una por escrito y comparan precisión, claridad y utilidad; documentan qué cambiarían en su forma de preguntar.</p>
+  <div class="res">Resultado: descubren que las preguntas concretas funcionan mejor en voz, que las respuestas importantes deben revisarse en la transcripción y que conviene guardar una nota con la conclusión de cuándo usar voz y cuándo texto.</div>
+</div>
+
+  </div>
+</section>
+
+<!-- ===================== PRÁCTICA 2 ===================== -->
+<!-- ===================== CASOS PRÁCTICOS ===================== -->
+<section id="casos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Casos prácticos</span>
+      <h2>La teoría en acción: <span class="grad-text">casos reales de la Unidad 2</span></h2>
+      <p>Los casos muestran cómo se aplica el contenido en giros distintos. El patrón se repite: identificar la necesidad, reunir las fuentes, hacer la pregunta correcta y verificar el resultado. Cada caso puede adaptarse al negocio o al área de trabajo del participante.</p>
+    </div>
+
+    <div class="caso-hero reveal">
+      <div>
+        <span class="kicker">Caso práctico completo</span>
+        <h3>El taller mecánico Torque</h3>
+        <p>El taller Torque atiende autos de cuatro marcas. Su mayor problema no es la reparación, sino responder con precisión: qué garantía aplica, cuánto cuesta una refacción, cuánto tarda el servicio y qué recomienda el fabricante para cada modelo.</p>
+        <p>El encargado arma un cuaderno con manuales, listas de precios, pólizas de garantía y un historial de servicios. Su meta es <strong>responder en el mostrador con datos citados y capacitar a dos técnicos nuevos</strong>.</p>
+        <div class="meta-caso">
+          <span>🚗 4 marcas</span>
+          <span>🎯 Datos citados en mostrador</span>
+          <span>🧑‍🔧 2 técnicos nuevos</span>
+          <span>🎙️ 3 consultas por voz</span>
+        </div>
+        <div class="caso-resultado">
+          <b>Resultado y entregable</b>
+          El taller responde en el mostrador con datos citados y los técnicos nuevos practican con la guía de aprendizaje. Las consultas por voz se usan en el área de servicio y se verifican al final del día.
+        </div>
+        <div class="caso-resultado">
+          <b>Lo que deja este caso</b>
+          Configurar el chat una vez ahorra repetir instrucciones en cada pregunta. La voz acelera la consulta, pero la verificación sigue siendo escrita. El modo agente sirvió para comparar, no para decidir: la decisión quedó en el encargado.
+        </div>
+      </div>
+      <ol class="pasos">
+        <li>Carga los manuales de taller de las cuatro marcas y las pólizas de garantía.</li>
+        <li>Agrega la lista de precios vigente y el historial de servicios de los últimos dos años.</li>
+        <li>Configura el chat con rol de asesor técnico, respuestas breves e instrucción de citar siempre.</li>
+        <li>Formula preguntas de diagnóstico por modelo y verifica cinco citas.</li>
+        <li>Pide al modo agente comparar dos proveedores de refacciones y elige el mejor plazo.</li>
+        <li>Activa la guía de aprendizaje para que los técnicos nuevos practiquen.</li>
+        <li>Prueba tres consultas por voz en el área de servicio y revisa la transcripción.</li>
+        <li>Guarda una nota con las preguntas frecuentes y sus respuestas verificadas.</li>
+      </ol>
+    </div>
+
+    <div class="caso-sec reveal">
+      <div>
+        <span class="kicker">Segundo caso práctico</span>
+        <h3>La cooperativa de transporte</h3>
+        <p>Una cooperativa recibe quejas por retrasos y cobros. Las reglas están en el reglamento interno y en dos circulares que nadie consulta al momento del reclamo.</p>
+        <p>El administrador carga el reglamento, las circulares y un registro de quejas del trimestre. Configura el chat para responder con citas y lenguaje claro.</p>
+        <div class="alert blue" style="margin-top:14px">
+          <div><strong>Resultado y entregable.</strong> Respuestas homogéneas y con sustento normativo en menos de cinco minutos. La tabla de respuestas modelo relaciona cada tipo de queja (retraso, cobro indebido, trato al usuario) con su regla aplicable y una respuesta sugerida.</div>
+        </div>
+      </div>
+      <ol>
+        <li>Carga el reglamento, las circulares y el registro de quejas.</li>
+        <li>Pregunta qué procedimiento aplica a cada tipo de queja.</li>
+        <li>Verifica las citas de las sanciones y los plazos.</li>
+        <li>Pide una respuesta modelo en lenguaje sencillo.</li>
+        <li>Comparte el cuaderno con los responsables de atención.</li>
+      </ol>
+    </div>
+
+    <h3 class="h mt22 reveal">Casos por giro: cómo lo resuelve un negocio real</h3>
+    <p class="sublead reveal">Siete giros distintos aplican las mismas herramientas: selección de fuentes, configuración del chat, modo agente y consulta por voz.</p>
+    <div class="casos-grid">
+      <div class="caso-mini reveal">
+        <span class="tag">Comercio · Ferretería</span>
+        <h4>La ferretería que responde dudas de clientes</h4>
+        <p><b>Problema:</b> recibe llamadas sobre precios, existencias y garantías; el personal responde de memoria y a veces confunde medidas o marcas.</p>
+        <p><b>Cómo lo resuelve:</b> carga el catálogo, la lista de precios y las pólizas de tres proveedores. Configura el chat con respuestas breves y la instrucción de citar siempre. Ante una pregunta, el mostrador consulta y lee la respuesta con la cita del catálogo.</p>
+        <div class="res">Resultado: menos errores en el mostrador y respuestas uniformes entre turnos.</div>
+      </div>
+      <div class="caso-mini reveal" data-d="1">
+        <span class="tag">Salud · Clínica dental</span>
+        <h4>La clínica dental que estandariza protocolos</h4>
+        <p><b>Problema:</b> tres odontólogos aplican protocolos distintos para el mismo procedimiento.</p>
+        <p><b>Cómo lo resuelve:</b> la coordinadora carga manuales, guías clínicas y notas de casos anteriores. Con la guía de aprendizaje activada, el personal nuevo practica con preguntas sobre el procedimiento y recibe explicaciones citadas. El equipo acuerda una sola versión del protocolo.</p>
+        <div class="res">Resultado: protocolo único y capacitación más rápida del personal de nuevo ingreso.</div>
+      </div>
+      <div class="caso-mini reveal" data-d="2">
+        <span class="tag">Legal · Despacho</span>
+        <h4>El despacho que revisa contratos</h4>
+        <p><b>Problema:</b> administra 40 contratos con condiciones distintas y cada duda exige buscar cláusulas entre documentos.</p>
+        <p><b>Cómo lo resuelve:</b> antes de responder, selecciona las fuentes del cliente y pregunta por la cláusula específica. El modo agente compara la versión firmada con la propuesta inicial y señala los cambios; el abogado revisa las citas y decide qué responder.</p>
+        <div class="res">Resultado: respuestas en minutos y evidencia documental de cada afirmación.</div>
+      </div>
+      <div class="caso-mini reveal">
+        <span class="tag">Inmobiliaria · Fichas</span>
+        <h4>La inmobiliaria y sus fichas de propiedades</h4>
+        <p><b>Problema:</b> recibe fichas por WhatsApp y correo; la información se pierde y las respuestas al cliente tardan.</p>
+        <p><b>Cómo lo resuelve:</b> centraliza las fichas en un cuaderno, pregunta por precio, metros y colonia, y responde con la ficha citada. El agente compara tres propiedades con los mismos criterios.</p>
+        <div class="res">Resultado: respuestas rápidas y comparaciones homogéneas.</div>
+      </div>
+      <div class="caso-mini reveal" data-d="1">
+        <span class="tag">Turismo · Hotel</span>
+        <h4>El hotel y sus políticas</h4>
+        <p><b>Problema:</b> las políticas de cancelación, mascotas y alimentos están en documentos separados; recepción responde de memoria y hay quejas.</p>
+        <p><b>Cómo lo resuelve:</b> el cuaderno reúne las políticas vigentes y el chat responde con la cláusula exacta. Por voz, recepción confirma la política sin dejar el mostrador.</p>
+        <div class="res">Resultado: menos conflictos y respuestas uniformes en todos los turnos.</div>
+      </div>
+      <div class="caso-mini reveal" data-d="2">
+        <span class="tag">Salud · Farmacia</span>
+        <h4>La farmacia y sus interacciones</h4>
+        <p><b>Problema:</b> recibe preguntas sobre compatibilidad de medicamentos; el personal no siempre consulta el vademécum y responde de memoria.</p>
+        <p><b>Cómo lo resuelve:</b> carga la información oficial y las hojas de seguridad. El chat responde con la cita y una advertencia de consultar al médico cuando corresponde.</p>
+        <div class="res">Resultado: respuestas más seguras y derivación clara al profesional de la salud.</div>
+      </div>
+      <div class="caso-mini reveal">
+        <span class="tag">Educación · Colegio</span>
+        <h4>El colegio y sus reglamentos</h4>
+        <p><b>Problema:</b> los reglamentos de alumnos, docentes y padres están en documentos distintos y las respuestas varían según quién atiende.</p>
+        <p><b>Cómo lo resuelve:</b> el cuaderno unifica las fuentes y el personal responde con el artículo exacto. Se acaban las interpretaciones distintas del mismo reglamento.</p>
+        <div class="res">Resultado: criterios uniformes y menos conflictos en ventanilla.</div>
+      </div>
+      <div class="caso-mini reveal" data-d="1">
+        <span class="tag">Método · Tu propio caso</span>
+        <h4>Del caso a tu trabajo en 5 pasos</h4>
+        <p><b>1.</b> Elige una decisión que debas tomar esta semana. <b>2.</b> Formula cinco preguntas acotadas y selecciona sus fuentes. <b>3.</b> Abre las citas y registra su coincidencia.</p>
+        <p><b>4.</b> Configura rol e instrucciones y repite una pregunta. <b>5.</b> Delega una comparación al agente y verifica el resultado antes de decidir.</p>
+        <div class="res">Resultado: un método repetible para pasar de la pregunta a la decisión con evidencia.</div>
+      </div>
+    </div>
+
+    <h3 class="h mt22 reveal">Guía rápida: qué pedir y qué verificar</h3>
+    <p class="sublead reveal">Tabla de bolsillo para usar el chat y el agente ante situaciones frecuentes.</p>
+    <div class="reveal" style="overflow-x:auto">
+      <table class="tabla-guia">
+        <thead>
+          <tr><th>Situación</th><th>Qué pedir al cuaderno</th><th>Qué verificar</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Necesito un dato exacto</td><td>«Según la lista 2026, ¿cuál es el precio de X?»</td><td>Cita y fecha del documento.</td></tr>
+          <tr><td>Debo comparar dos opciones</td><td>«Compara A y B en plazo, precio y garantía»</td><td>Que cite ambos documentos.</td></tr>
+          <tr><td>La respuesta es muy larga</td><td>«Resume en cinco puntos con citas»</td><td>Que no se pierdan las cifras.</td></tr>
+          <tr><td>Quiero capacitar a alguien</td><td>«Explícame el proceso paso a paso»</td><td>Que use solo fuentes verdes.</td></tr>
+          <tr><td>Necesito una decisión</td><td>«¿Qué opción conviene si priorizo el plazo?»</td><td>Que muestre el criterio.</td></tr>
+          <tr><td>El agente propone acciones</td><td>«Explica tu plan antes de ejecutar»</td><td>Alcance y fuentes.</td></tr>
+          <tr><td>Estoy en campo</td><td>Consulta por voz de tres preguntas concretas.</td><td>Transcripción y citas.</td></tr>
+          <tr><td>Voy a reutilizar la respuesta</td><td>«Guarda esto como nota»</td><td>Tablas y citas conservadas.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="h mt22 reveal">Plantillas para replicar el método</h3>
+    <p class="sublead reveal">Cópialas en una nota del cuaderno o en una hoja de cálculo: su función es que el método se repita igual cada vez.</p>
+    <div class="plantillas-grid">
+      <div class="plantilla reveal"><b>Banco de preguntas</b><span>Preguntas acotadas que funcionan.</span><em>Nota del cuaderno</em></div>
+      <div class="plantilla reveal" data-d="1"><b>Configuración del chat</b><span>Rol, longitud e instrucciones.</span><em>Nota de ajustes</em></div>
+      <div class="plantilla reveal" data-d="2"><b>Bitácora de consultas</b><span>Pregunta, fuente y verificación.</span><em>Nota de trabajo</em></div>
+      <div class="plantilla reveal"><b>Encargo al agente</b><span>Objetivo, contexto, salida y límites.</span><em>Nota reutilizable</em></div>
+      <div class="plantilla reveal" data-d="1"><b>Registro de voz</b><span>Consulta hablada y transcripción.</span><em>Nota de campo</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== QUIZ ===================== -->
+<section id="quiz" class="section-alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Autoevaluación</span>
+      <h2>Pon a prueba lo aprendido</h2>
+      <p>Diez preguntas sobre la Unidad 2. Elige una opción en cada una y descubre de inmediato la retroalimentación. Al final obtendrás tu resultado.</p>
+    </div>
+
+    <div class="quiz-card reveal">
+      <div class="quiz-top">
+        <span class="quiz-count" id="quizCount" role="status" aria-live="polite">Respondidas 0 de 10</span>
+        <button class="btn btn-ghost btn-sm" id="quizReset" type="button">↺ Reiniciar quiz</button>
+      </div>
+      <div id="quizContainer"></div>
+      <div class="quiz-result" id="quizResult" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="alert blue reveal">
+      <div><strong>¿Te quedó alguna duda?</strong> Vuelve al tema correspondiente, prueba de nuevo el configurador del chat o el simulador de voz y repite el quiz. También puedes plantear tus preguntas o comentarios en el <strong>Foro de la Unidad 2</strong>: cada unidad tiene su propio foro. En Moodle encontrarás además el cuestionario oficial de la Unidad 2 con 21 preguntas.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RECURSOS Y GLOSARIO ===================== -->
+</main>
+
+<!-- ===================== PIE ===================== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand" style="color:#fff">
+          <span class="logo-mark">IA</span>
+          <span class="brand-text">Asistente de documentos con IA<small style="color:#ffd9cf">ICATHI 4.0 · Campus Virtual</small></span>
+        </div>
+        <p style="margin-top:12px">Blog de la Unidad 2: Chat fundamentado, modo agente y voz. Curso «Asistente de documentos con IA» · 40 horas · 4 unidades · 10 horas en esta unidad.</p>
+      </div>
+      <div class="foot-col">
+        <b>Temas de la unidad</b>
+        <a href="#tema1">2.1 Consultas y selección de fuentes</a>
+        <a href="#tema2">2.2 Configuración del chat y aprendizaje</a>
+        <a href="#tema3">2.3 Chat agéntico e investigación dinámica</a>
+        <a href="#tema4">2.4 Interacción por voz desde el dispositivo móvil</a>
+        <a href="#casos">Casos prácticos</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© ICATHI · Instituto de Capacitación para el Trabajo del Estado de Hidalgo</span>
+      <span>Material didáctico · Unidad 2 · Asistente de documentos con IA</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" type="button" aria-label="Volver arriba">↑</button>
+
+<!-- ===================== MODAL DE CITAS ===================== -->
+<div class="modal" id="citaModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal-backdrop"></div>
+  <div class="modal-dialog">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Cerrar cita">✕</button>
+    <span class="modal-tag" id="modalTag">Cita</span>
+    <h4 id="modalTitle">Fragmento de la fuente</h4>
+    <div class="modal-snippet" id="modalSnippet">«…»</div>
+    <p class="modal-source" id="modalSource">Fuente.</p>
+  </div>
+</div>
+
+<script>
+/* ===== Blog Unidad 2 · Chat fundamentado, modo agente y voz · Asistente de documentos con IA ===== */
+(function () {
+  'use strict';
+
+  var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
+  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+
+  /* ---------- Barra de progreso, topbar y botón subir ---------- */
+  var bar = $('#progress');
+  var topbar = $('#topbar');
+  var backTop = $('#backTop');
+
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var y = window.scrollY || h.scrollTop || 0;
+    if (bar) { bar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%'; }
+    if (topbar) { topbar.classList.toggle('scrolled', y > 8); }
+    if (backTop) { backTop.classList.toggle('show', y > 620); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if (backTop) {
+    backTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* ---------- Menú móvil ---------- */
+  var menuBtn = $('#menuBtn');
+  var menu = $('#menu');
+  function cerrarMenu() {
+    if (!menu || !menuBtn) { return; }
+    menu.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.textContent = '☰';
+  }
+  if (menuBtn && menu) {
+    menuBtn.addEventListener('click', function () {
+      var open = menu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.textContent = open ? '✕' : '☰';
+    });
+    $$('a', menu).forEach(function (a) {
+      a.addEventListener('click', function () {
+        cerrarMenu();
+      });
+    });
+  }
+
+  /* ---------- Enlace activo según la sección visible ---------- */
+  var secciones = $$('main section[id]');
+  var enlaces = $$('.menu a');
+  if ('IntersectionObserver' in window && secciones.length) {
+    var ioNav = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          var id = en.target.getAttribute('id');
+          enlaces.forEach(function (a) {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    secciones.forEach(function (s) { ioNav.observe(s); });
+  }
+
+  /* ---------- Animación de aparición al hacer scroll ---------- */
+  var revealEls = $$('.reveal');
+  if ('IntersectionObserver' in window) {
+    var ioReveal = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('show');
+          ioReveal.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function (el) { ioReveal.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('show'); });
+  }
+
+  /* ---------- Contadores animados ---------- */
+  function animarContador(el) {
+    var fin = parseInt(el.getAttribute('data-count'), 10) || 0;
+    var dur = 900;
+    var t0 = null;
+    function paso(t) {
+      if (!t0) { t0 = t; }
+      var p = Math.min((t - t0) / dur, 1);
+      var val = Math.round(fin * (1 - Math.pow(1 - p, 3)));
+      el.textContent = String(val);
+      if (p < 1) { requestAnimationFrame(paso); }
+    }
+    requestAnimationFrame(paso);
+  }
+  var stats = $('.stats');
+  if (stats && 'IntersectionObserver' in window) {
+    var ioStats = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          $$('[data-count]', stats).forEach(animarContador);
+          ioStats.disconnect();
+        }
+      });
+    }, { threshold: 0.4 });
+    ioStats.observe(stats);
+  } else if (stats) {
+    $$('[data-count]', stats).forEach(function (el) { el.textContent = el.getAttribute('data-count'); });
+  }
+
+  /* ---------- Pestañas genéricas ---------- */
+  $$('.tabs').forEach(function (grupo) {
+    var botones = $$('.tab', grupo);
+    botones.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-target');
+        var name = btn.getAttribute('data-group');
+        botones.forEach(function (b) {
+          var activo = b === btn;
+          b.classList.toggle('active', activo);
+          b.setAttribute('aria-selected', activo ? 'true' : 'false');
+        });
+        $$('.tab-panel[data-group="' + name + '"]').forEach(function (panel) {
+          panel.classList.toggle('active', '#' + panel.id === target);
+        });
+      });
+    });
+  });
+
+  /* ---------- Modal de citas (delegado: funciona con citas dinámicas) ---------- */
+  var CITAS = {
+    '1': { tag: 'Cita 1 · Precio de mayoreo', title: 'Lista de precios 2026 · Precios de mayoreo', snippet: 'Producto A — mayoreo (a partir de 12 piezas): $148.00 MXN por pieza. Vigencia: 1 de enero al 31 de diciembre de 2026.', source: 'Fuente: Lista de precios 2026, hoja «Precios», fila 14.' },
+    '2': { tag: 'Cita 2 · Nota de vigencia', title: 'Lista de precios 2026 · Nota de vigencia', snippet: 'Los precios de esta lista sustituyen cualquier versión anterior. Los pedidos de mayoreo se confirman con el área de ventas.', source: 'Fuente: Lista de precios 2026, hoja «Vigencia», celda B3.' },
+    '3': { tag: 'Cita 3 · Procedimiento de diagnóstico', title: 'Manual del fabricante · Modelo 2019', snippet: 'Paso 3. Mida el voltaje en el conector de la bomba con el interruptor en posición II. Si el valor es menor a 11.5 V, revise el relevador antes de sustituir la bomba.', source: 'Fuente: Manual del fabricante, sección 4.2, página 37.' },
+    '4': { tag: 'Cita 4 · Cobertura de garantía', title: 'Póliza de garantía 2026 · Transmisión', snippet: 'La reparación de transmisión tiene cobertura de 12 meses o 20,000 km, lo que ocurra primero, siempre que el servicio se realice en taller autorizado.', source: 'Fuente: Póliza de garantía 2026, cláusula 5.1, página 3.' }
+  };
+  var modal = $('#citaModal');
+  var modalClose = $('#modalClose');
+  function abrirCita(clave) {
+    var c = CITAS[clave] || CITAS['1'];
+    var tag = $('#modalTag'), titulo = $('#modalTitle'), snip = $('#modalSnippet'), src = $('#modalSource');
+    if (!modal) { return; }
+    if (tag) { tag.textContent = c.tag; }
+    if (titulo) { titulo.textContent = c.title; }
+    if (snip) { snip.textContent = '«' + c.snippet + '»'; }
+    if (src) { src.textContent = c.source; }
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (modalClose) { modalClose.focus(); }
+  }
+  function cerrarCita() {
+    if (!modal) { return; }
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('click', function (ev) {
+    var objetivo = ev.target;
+    var btn = objetivo && objetivo.closest ? objetivo.closest('.cite-btn') : null;
+    if (btn) {
+      ev.preventDefault();
+      abrirCita(btn.getAttribute('data-cita'));
+    }
+  });
+  if (modal) {
+    modal.addEventListener('click', function (ev) {
+      if (ev.target === modal || ev.target.classList.contains('modal-backdrop')) { cerrarCita(); }
+    });
+    if (modalClose) { modalClose.addEventListener('click', cerrarCita); }
+  }
+
+  /* ---------- Tema 2.1 · Constructor de pregunta ---------- */
+  var builder = $('#preguntaBuilder');
+  var PIEZAS = [
+    { k: 'fuente', t: 'Según la Lista de precios 2026, ', falta: '[falta la fuente] ' },
+    { k: 'tema', t: '¿cuál es el precio de mayoreo del producto A', falta: '[falta el tema]' },
+    { k: 'periodo', t: ' vigente en 2026', falta: ' [falta el periodo]' },
+    { k: 'formato', t: '? Respóndeme en una tabla.', falta: ' [falta el formato]' }
+  ];
+  if (builder) {
+    var chips = $$('.part-chip', builder);
+    var preview = $('#preguntaPreview');
+    var estado = $('#preguntaEstado');
+    var tip = $('#preguntaTip');
+    var pintarPregunta = function () {
+      var activas = {};
+      var n = 0;
+      chips.forEach(function (c) {
+        var on = c.classList.contains('active');
+        activas[c.getAttribute('data-parte')] = on;
+        if (on) { n++; }
+      });
+      if (preview) {
+        if (n === 0) {
+          preview.innerHTML = '<span class="miss">¿Qué pasa con los precios?</span>';
+        } else {
+          preview.innerHTML = PIEZAS.map(function (p) {
+            return activas[p.k] ? p.t : '<span class="miss">' + p.falta + '</span>';
+          }).join('');
+        }
+      }
+      if (estado) {
+        estado.className = 'pill-state ' + (n === 4 ? 'ok' : 'warn');
+        estado.textContent = n === 4 ? '✓ 4 de 4 · Pregunta precisa' : '⚠ ' + n + ' de 4 · Pregunta ambigua';
+      }
+      if (tip) {
+        tip.textContent = n === 4
+          ? 'Tema, periodo, fuente y formato: el cuaderno sabe dónde buscar y puede darte un dato utilizable con cita.'
+          : 'Sin los cuatro elementos la respuesta será general. Activa las fichas que faltan para completar la pregunta.';
+      }
+    };
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        c.classList.toggle('active');
+        c.setAttribute('aria-pressed', c.classList.contains('active') ? 'true' : 'false');
+        pintarPregunta();
+      });
+    });
+    pintarPregunta();
+  }
+
+  /* ---------- Tema 2.2 · Configurador del chat ---------- */
+  var cfg = $('#configChat');
+  if (cfg) {
+    var st = {
+      rol: 'analista',
+      long: 'breve',
+      guia: false,
+      instr: { cita: true, fuentes: true, formato: false, equipo: false }
+    };
+    var ROLES = { analista: 'Analista', comercial: 'Asesor comercial', docente: 'Docente' };
+    var LARGOS = { breve: 'Breve', amplia: 'Amplia' };
+    var INSTR = {
+      cita: 'Citar siempre fuente y fecha',
+      fuentes: 'Si el dato no está en las fuentes, decirlo',
+      formato: 'Responder en español y conservar términos técnicos',
+      equipo: 'No incluir datos personales'
+    };
+    var resumen = $('#cfgResumen');
+    var demo = $('#cfgDemo');
+    var guiaBtn = $('#guiaToggle');
+
+    var respuestaDemo = function () {
+      var c1 = '<button class="cite-btn" type="button" data-cita="1" aria-label="Abrir cita 1">1</button>';
+      var c2 = '<button class="cite-btn" type="button" data-cita="2" aria-label="Abrir cita 2">2</button>';
+      var cuerpo;
+      if (st.rol === 'analista') {
+        cuerpo = st.long === 'breve'
+          ? 'Según la Lista de precios 2026, el precio de mayoreo del producto A es <strong>$148.00 MXN por pieza</strong> a partir de 12 piezas.' + c1
+          : 'La Lista de precios 2026 fija el precio de mayoreo del producto A en <strong>$148.00 MXN por pieza</strong> a partir de 12 piezas, con vigencia del 1 de enero al 31 de diciembre de 2026.' + c1 + ' Este precio sustituye cualquier versión anterior.' + c2 + ' Antes de decidir, conviene compararlo con el margen y las condiciones de entrega.';
+      } else if (st.rol === 'comercial') {
+        cuerpo = st.long === 'breve'
+          ? 'Para tu cliente: el producto A tiene precio de mayoreo de <strong>$148.00 MXN por pieza</strong> desde 12 piezas.' + c1
+          : 'Para cerrar la venta, destaca el precio de mayoreo del producto A: <strong>$148.00 MXN por pieza</strong> a partir de 12 piezas.' + c1 + ' Refuerza que la lista 2026 sustituye versiones anteriores y que los pedidos de mayoreo se confirman con el área de ventas.' + c2;
+      } else {
+        cuerpo = st.long === 'breve'
+          ? 'El producto A cuesta <strong>$148.00 MXN por pieza</strong> en mayoreo (desde 12 piezas).' + c1
+          : 'Para aprenderlo: primero identifica que el producto A tiene dos precios y que el de mayoreo aplica desde 12 piezas. La Lista de precios 2026 lo fija en <strong>$148.00 MXN por pieza</strong>.' + c1 + ' Después revisa la vigencia: esta lista sustituye cualquier versión anterior.' + c2;
+      }
+      var prefijo = st.guia ? '<em>Vamos paso a paso:</em> 1) ubica el producto en la lista; 2) localiza el tramo de mayoreo; 3) revisa la vigencia; 4) responde con la cita. ' : '';
+      var extra = '';
+      if (st.instr.cita) {
+        extra += '<div class="tag good">Regla activa: cita siempre la fuente y la fecha · toca los números</div>';
+      }
+      if (st.instr.fuentes) {
+        extra += '<div class="kbd-tip" style="margin-top:8px">Si el dato no está en tus fuentes, el cuaderno te lo dice.</div>';
+      }
+      return prefijo + cuerpo + extra;
+    };
+
+    var pintarCfg = function () {
+      $$('[data-rol]', cfg).forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-rol') === st.rol); });
+      $$('[data-long]', cfg).forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-long') === st.long); });
+      if (guiaBtn) {
+        guiaBtn.classList.toggle('active', st.guia);
+        guiaBtn.classList.toggle('guia-on', st.guia);
+        guiaBtn.textContent = st.guia ? 'Explicar paso a paso: Sí' : 'Explicar paso a paso: No';
+        guiaBtn.setAttribute('aria-pressed', st.guia ? 'true' : 'false');
+      }
+      var activas = 0;
+      Object.keys(INSTR).forEach(function (k) {
+        if (st.instr[k]) { activas++; }
+      });
+      $$('[data-instr]', cfg).forEach(function (c) {
+        var on = !!st.instr[c.getAttribute('data-instr')];
+        c.checked = on;
+        if (c.closest('.instr-item')) { c.closest('.instr-item').classList.toggle('on', on); }
+      });
+      if (resumen) {
+        var html = '';
+        html += '<span class="cfg-chip pink">🎭 Rol: ' + ROLES[st.rol] + '</span>';
+        html += '<span class="cfg-chip">📏 Longitud: ' + LARGOS[st.long] + '</span>';
+        html += '<span class="cfg-chip ' + (st.guia ? 'vino' : 'gray') + '">🧭 Guía de aprendizaje: ' + (st.guia ? 'activada' : 'desactivada') + '</span>';
+        html += '<span class="cfg-chip vino">📜 Instrucciones activas: ' + activas + ' de 4</span>';
+        resumen.innerHTML = html;
+      }
+      if (demo) { demo.innerHTML = respuestaDemo(); }
+    };
+
+    $$('[data-rol]', cfg).forEach(function (b) {
+      b.addEventListener('click', function () { st.rol = b.getAttribute('data-rol'); pintarCfg(); });
+    });
+    $$('[data-long]', cfg).forEach(function (b) {
+      b.addEventListener('click', function () { st.long = b.getAttribute('data-long'); pintarCfg(); });
+    });
+    if (guiaBtn) {
+      guiaBtn.addEventListener('click', function () { st.guia = !st.guia; pintarCfg(); });
+    }
+    $$('[data-instr]', cfg).forEach(function (c) {
+      c.addEventListener('change', function () {
+        st.instr[c.getAttribute('data-instr')] = c.checked;
+        pintarCfg();
+      });
+    });
+    var PRESETS = {
+      junta: { rol: 'analista', long: 'breve', guia: false, instr: { cita: true, fuentes: true, formato: true, equipo: false } },
+      capacita: { rol: 'docente', long: 'amplia', guia: true, instr: { cita: true, fuentes: true, formato: true, equipo: false } },
+      riesgo: { rol: 'analista', long: 'amplia', guia: false, instr: { cita: true, fuentes: true, formato: true, equipo: true } }
+    };
+    $$('[data-preset]', cfg).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = PRESETS[b.getAttribute('data-preset')];
+        if (!p) { return; }
+        st.rol = p.rol; st.long = p.long; st.guia = p.guia;
+        st.instr = { cita: p.instr.cita, fuentes: p.instr.fuentes, formato: p.instr.formato, equipo: p.instr.equipo };
+        pintarCfg();
+        if (demo && demo.scrollIntoView) {
+          var r = demo.getBoundingClientRect();
+          if (r.top < 90 || r.bottom > window.innerHeight - 40) {
+            demo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      });
+    });
+    pintarCfg();
+  }
+
+  /* ---------- Tema 2.3 · Juego "¿Agente sí o no?" ---------- */
+  var agItems = $$('.juego-item');
+  var agScore = $('#agenteScore');
+  var agBien = 0;
+  agItems.forEach(function (item) {
+    var esperado = item.getAttribute('data-esperado');
+    var fb = $('.juego-feedback', item);
+    $$('.juego-opt', item).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var eleccion = btn.getAttribute('data-eleccion');
+        var bien = eleccion === esperado;
+        item.classList.add(bien ? 'ok' : 'bad');
+        btn.classList.add('elegido');
+        $$('.juego-opt', item).forEach(function (b) { b.disabled = true; });
+        if (fb) { fb.textContent = bien ? item.getAttribute('data-ok') : item.getAttribute('data-bad'); }
+        if (bien) { agBien++; }
+        if (agScore) { agScore.textContent = 'Aciertos: ' + agBien + ' de ' + agItems.length; }
+      });
+    });
+  });
+
+  /* ---------- Tema 2.4 · Simulador de consulta por voz ---------- */
+  var vozPhone = $('#vozPhone');
+  var vozBtn = $('#vozBtn');
+  var vozQ = $('#vozQ');
+  var vozA = $('#vozA');
+  var vozHint = $('#vozHint');
+  var vozStep = $('#vozStep');
+  var VOZ = [
+    {
+      q: '¿Cuál es el procedimiento de diagnóstico para el modelo 2019 según el manual del fabricante?',
+      a: 'Paso 1: verifica la batería. Paso 2: revisa el conector de la bomba. Paso 3: mide el voltaje con el interruptor en posición II; si es menor a 11.5 V, revisa el relevador antes de cambiar la bomba.<button class="cite-btn" type="button" data-cita="3" aria-label="Abrir cita 3">1</button>',
+      tag: 'Manual del fabricante · pág. 37',
+      tip: 'En campo: escucha el procedimiento y confirma la cita al volver al taller.'
+    },
+    {
+      q: '¿Qué garantía aplica a una reparación de transmisión?',
+      a: 'La Póliza de garantía 2026 cubre la reparación de transmisión por <strong>12 meses o 20,000 km</strong>, lo que ocurra primero, si el servicio se realiza en taller autorizado.<button class="cite-btn" type="button" data-cita="4" aria-label="Abrir cita 4">1</button>',
+      tag: 'Póliza de garantía 2026 · cláusula 5.1',
+      tip: 'Ante un cliente: confirma condiciones; no leas datos confidenciales en voz alta.'
+    },
+    {
+      q: '¿Cuál es el precio de mayoreo del producto A según la lista 2026?',
+      a: 'El precio de mayoreo del producto A es <strong>$148.00 MXN por pieza</strong> a partir de 12 piezas.<button class="cite-btn" type="button" data-cita="1" aria-label="Abrir cita 1">1</button>',
+      tag: 'Lista de precios 2026 · fila 14',
+      tip: 'En traslado: escucha el dato, pero revisa la transcripción antes de cotizar.'
+    }
+  ];
+  if (vozPhone && vozBtn) {
+    var vozIdx = 0;
+    var vozOcupada = false;
+    vozBtn.addEventListener('click', function () {
+      if (vozOcupada) { return; }
+      vozOcupada = true;
+      var item = VOZ[vozIdx];
+      vozPhone.classList.add('listening');
+      vozBtn.disabled = true;
+      if (vozQ) { vozQ.hidden = true; }
+      if (vozA) { vozA.hidden = true; }
+      if (vozHint) { vozHint.textContent = '🎙️ Escuchando… ' + item.q; }
+      window.setTimeout(function () {
+        vozPhone.classList.remove('listening');
+        if (vozQ) { vozQ.textContent = item.q; vozQ.hidden = false; }
+        if (vozHint) { vozHint.textContent = 'El cuaderno está buscando en tus fuentes…'; }
+        window.setTimeout(function () {
+          if (vozA) {
+            vozA.innerHTML = item.a + '<div class="tag">' + item.tag + '</div>';
+            vozA.hidden = false;
+          }
+          if (vozHint) { vozHint.textContent = '💡 ' + item.tip; }
+          vozBtn.disabled = false;
+          vozOcupada = false;
+          vozIdx = (vozIdx + 1) % VOZ.length;
+          if (vozStep) { vozStep.textContent = 'Consulta ' + (vozIdx + 1) + ' de ' + VOZ.length; }
+        }, 850);
+      }, 950);
+    });
+  }
+
+  /* ---------- Quiz de la Unidad 2 ---------- */
+  var QUIZ = [
+    { q: '¿Cómo se limita una consulta a ciertos documentos?',
+      opts: ['Escribiendo el nombre del archivo en mayúsculas', 'Seleccionando las fuentes en el panel de fuentes', 'Creando un cuaderno nuevo', 'Descargando el cuaderno'],
+      ok: 1, why: 'En el panel de fuentes se seleccionan las que participarán en la consulta; el chat usará solo esas.' },
+    { q: '¿Qué información debe incluir una pregunta útil?',
+      opts: ['Solo el tema y una despedida', 'Tema, periodo, fuente y formato de salida', 'Únicamente el nombre del cuaderno', 'Nada: mientras más corta, mejor'],
+      ok: 1, why: 'Una pregunta útil indica tema, periodo, fuente y formato de salida. Por ejemplo: «Según la lista 2026, ¿cuál es el precio de mayoreo del producto A? Respóndeme en una tabla».' },
+    { q: 'Al pasar el cursor sobre una cita, ¿qué ocurre?',
+      opts: ['Se cierra la conversación', 'Se muestra el texto citado completo', 'Se elimina la fuente', 'Se comparte el cuaderno'],
+      ok: 1, why: 'Al pasar el cursor se muestra el texto citado completo; al seleccionarla se abre el documento en el punto exacto. Hay que leer el párrafo y su contexto.' },
+    { q: '¿Para qué sirven las instrucciones personalizadas?',
+      opts: ['Para cambiar el idioma del cuaderno', 'Para fijar reglas permanentes en las respuestas', 'Para cargar archivos automáticamente', 'Para compartir el cuaderno'],
+      ok: 1, why: 'Son reglas permanentes del cuaderno, como «cita siempre la fuente y la fecha» o «si el dato no está en las fuentes, dilo».' },
+    { q: '¿Qué cambia el rol del chat?',
+      opts: ['Los hechos de la respuesta', 'El enfoque y el tono de la respuesta', 'Las fuentes cargadas', 'El límite de uso'],
+      ok: 1, why: 'El rol no cambia los hechos: cambia la forma de presentarlos. Úsalo para que la respuesta llegue en el formato que necesitas.' },
+    { q: '¿Cuándo conviene activar la guía de aprendizaje?',
+      opts: ['Para decisiones rápidas de operación', 'Para aprender o capacitar, porque explica paso a paso', 'Para revisar tablas extensas', 'Para hacer la respuesta más corta'],
+      ok: 1, why: 'La guía explica paso a paso y hace preguntas en lugar de dar la solución. En trabajo operativo suele estorbar.' },
+    { q: '¿Cuál de estas acciones puede realizar el modo agente?',
+      opts: ['Modificar la cuenta de Google', 'Buscar en la web, ejecutar código y crear archivos', 'Cambiar el plan de pago', 'Eliminar cuadernos de otras personas'],
+      ok: 1, why: 'El modo agente puede buscar en la web, ejecutar código sobre tus hojas, crear archivos (PDF, Word, CSV, JSON, PNG…), comparar documentos e incorporar fuentes.' },
+    { q: '¿Qué tres momentos tiene la supervisión del agente?',
+      opts: ['Solo el tiempo que tarda', 'Antes (plan), durante (fuentes) y después (resultado y citas)', 'El color de la interfaz', 'La cantidad de notas del cuaderno'],
+      ok: 1, why: 'Antes se revisa el plan y se acota el alcance; durante se observan las fuentes y se detiene si se desvía; después se verifica el resultado y sus citas.' },
+    { q: 'Después de una consulta por voz importante, ¿qué conviene hacer?',
+      opts: ['Confiar en lo escuchado', 'Revisar la transcripción y abrir las citas', 'Borrar el cuaderno', 'Compartir el audio en redes'],
+      ok: 1, why: 'Una respuesta escuchada se olvida y se distorsiona: revisa la transcripción y abre las citas en la computadora antes de decidir.' },
+    { q: '¿Qué haces si una tarea implica modificar un contrato y enviarlo automáticamente?',
+      opts: ['Delegarla al agente sin revisar', 'Hacerla fuera del agente: es una acción irreversible y requiere revisión humana', 'Pedirle al agente que lo comparta con todo el equipo', 'Subir el contrato como nota'],
+      ok: 1, why: 'El agente no debe usarse para decisiones irreversibles, modificar archivos importantes sin respaldo ni enviar información fuera de la organización. Ninguna acción irreversible sin revisión humana.' }
+  ];
+  var quizBox = $('#quizContainer');
+  var quizCount = $('#quizCount');
+  var quizResult = $('#quizResult');
+  var quizReset = $('#quizReset');
+  var contestadas = 0;
+  var acertadas = 0;
+
+  function pintaResultado() {
+    if (!quizResult) { return; }
+    var total = QUIZ.length;
+    var titulo, detalle;
+    if (acertadas === total) {
+      titulo = '¡Excelente! Acertaste ' + acertadas + ' de ' + total + ' 🎉';
+      detalle = 'Dominas el chat fundamentado, la configuración, el modo agente y la voz. Ahora aplica lo aprendido en tu cuaderno.';
+    } else if (acertadas >= total - 2) {
+      titulo = '¡Muy bien! Acertaste ' + acertadas + ' de ' + total;
+      detalle = 'Repasa los temas donde falló y vuelve a intentarlo.';
+    } else {
+      titulo = 'Buen intento: acertaste ' + acertadas + ' de ' + total;
+      detalle = 'Vuelve a los temas de arriba, revisa los ejemplos interactivos y repite el quiz.';
+    }
+    quizResult.innerHTML = '<div><b>' + titulo + '</b><span>' + detalle + '</span></div>';
+    quizResult.classList.add('show');
+  }
+
+  function construirQuiz() {
+    if (!quizBox) { return; }
+    contestadas = 0; acertadas = 0;
+    if (quizResult) { quizResult.classList.remove('show'); quizResult.innerHTML = ''; }
+    if (quizCount) { quizCount.textContent = 'Respondidas 0 de ' + QUIZ.length; }
+    quizBox.innerHTML = '';
+    QUIZ.forEach(function (item, qi) {
+      var bloque = document.createElement('div');
+      bloque.className = 'quiz-q';
+      var h4 = document.createElement('h4');
+      var num = document.createElement('span');
+      num.className = 'quiz-num';
+      num.textContent = String(qi + 1);
+      h4.appendChild(num);
+      h4.appendChild(document.createTextNode(' ' + item.q));
+      bloque.appendChild(h4);
+      var opts = document.createElement('div');
+      opts.className = 'quiz-opts';
+      var expl = document.createElement('div');
+      expl.className = 'quiz-expl';
+      item.opts.forEach(function (texto, oi) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'qopt';
+        b.textContent = texto;
+        b.addEventListener('click', function () {
+          var bien = oi === item.ok;
+          $$('.qopt', bloque).forEach(function (o) { o.disabled = true; });
+          b.classList.add(bien ? 'correct' : 'wrong');
+          if (!bien) {
+            $$('.qopt', bloque)[item.ok].classList.add('correct');
+          }
+          expl.textContent = (bien ? '✓ ¡Correcto! ' : '✗ Revisa: ') + item.why;
+          expl.classList.add('show');
+          contestadas++;
+          if (bien) { acertadas++; }
+          if (quizCount) { quizCount.textContent = 'Respondidas ' + contestadas + ' de ' + QUIZ.length; }
+          if (contestadas === QUIZ.length) { pintaResultado(); }
+        });
+        opts.appendChild(b);
+      });
+      bloque.appendChild(opts);
+      bloque.appendChild(expl);
+      quizBox.appendChild(bloque);
+    });
+  }
+  if (quizBox) {
+    construirQuiz();
+    if (quizReset) {
+      quizReset.addEventListener('click', function () {
+        construirQuiz();
+        if (quizBox.scrollIntoView) { quizBox.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    }
+  }
+
+  /* ---------- Escape: cerrar modal y menú ---------- */
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') {
+      cerrarCita();
+      cerrarMenu();
+    }
+  });
+})();
+
+</script>
+</body>
+</html>
